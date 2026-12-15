@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where should my eye focus? · Term2 Web and Branchwork</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body id="top">
+<header><strong>Agent Starter &nbsp;/&nbsp; Design notes</strong>
+<nav aria-label="Studies"><a href="first-screens.html">First screens</a><a href="#models">Models</a><a href="#merge">Merge</a><a href="#changes">Local changes</a><a href="#style">Style</a><a href="#practice">Practice</a></nav></header>
+<main>
+<div class="intro">
+<h1>Where should my eye focus?</h1>
+<p>What did a human notice that an agent missed? Try each task on an earlier screen from Term2 Web or Branchwork. Switch versions to compare, or tap any detail to enlarge it.</p>
+</div>
+<section id="models" class="case">
+<div class="copy">
+<div class="label">01 &nbsp; Term2 Web &nbsp; / &nbsp; Models</div>
+<h2>Read the value before editing it.</h2>
+<p class="try">Which model runs Balanced tasks, and how much effort does it use?</p>
+<p>Seven rows had already become four. The page still repeated the same outlines, labels and recovery links. Making every control a little quieter would have left the eye doing the same search.</p>
+<p>The owner preferred a summary. Follow the dark column of model names, then read across to effort. Open <b>Editing</b> to see where the controls went.</p>
+<p class="note"><b>The cost</b> &nbsp;The second Smart model is now hidden behind “+1 more”. Keep both names visible if comparing the full rotation becomes the main job.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Models view">
+<a href="models-before.png" data-caption="The four helper tiers fill most of the viewport. Each tier repeats Modified, Add model and Reset." data-alt="Term2 settings with outlined chips, reset links and separate effort dropdowns.">Before</a>
+<a href="models-after.png" data-caption="All nine settings fit. Model names line up, providers follow each name and effort sits at the right. Balanced uses gpt-5-mini at Medium." data-alt="Summary rows align bold model names in a column. Balanced shows gpt-5-mini and Medium.">After</a>
+<a href="models-edit.png" data-caption="Smart expands in place. The second model and Reset are back in context. Opening Balanced closes Smart." data-alt="Smart’s inline editor shows both models. Other rows retain their summaries.">Editing</a>
+</div><a class="full" href="models-before.png">Full size ↗</a></div>
+<a class="picture" href="models-before.png"><img width="1152" height="864" src="models-before.png" alt="Term2 settings with outlined chips, reset links and separate effort dropdowns."></a>
+<figcaption aria-live="polite">The four helper tiers fill most of the viewport. Each tier repeats Modified, Add model and Reset.</figcaption>
+</figure>
+</section>
+<section id="merge" class="case">
+<div class="copy">
+<div class="label">02 &nbsp; Branchwork &nbsp; / &nbsp; Merge</div>
+<h2>Give the next safe action the emphasis.</h2>
+<p class="try">You have local edits. Can you merge now? Where would you go next?</p>
+<p>The owner found the first mockups too wordy. The old dialog gave the blocker, prediction and commit details similar weight. Blue drew attention to a disabled Merge button.</p>
+<p>The revision names the destination in the title and makes <b>Review Local Changes</b> the obvious way forward. Merge stays visible. Switch to <b>Ready</b> to see when the full evidence earns its space.</p>
+<p class="note"><b>The cost</b> &nbsp;You lose the detailed preview while blocked. An independent comparison view still matters for someone deciding whether the merge is worth pursuing.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Merge view">
+<a href="merge-before.png" data-caption="Blocked. The way forward is one of several similar buttons beneath a detailed patch." data-alt="A large blocked Merge dialog displays a full patch, several paragraphs and four footer buttons.">Before</a>
+<a href="merge-after.png" data-caption="Still blocked. The target and reason remain visible. Only Review Local Changes has primary emphasis." data-alt="Compact Merge into main dialog with the blocker and blue Review Local Changes action.">After</a>
+<a href="merge-ready.png" data-caption="Same revision, clean working tree. The incoming commits and patch return. Merge now has primary emphasis." data-alt="Ready Merge dialog displays commit details and the active blue Merge button.">Ready</a>
+</div><a class="full" href="merge-before.png">Full size ↗</a></div>
+<a class="picture" href="merge-before.png"><img width="1060" height="660" src="merge-before.png" alt="A large blocked Merge dialog displays a full patch, several paragraphs and four footer buttons."></a>
+<figcaption aria-live="polite">Blocked. The way forward is one of several similar buttons beneath a detailed patch.</figcaption>
+</figure>
+</section>
+<section id="changes" class="case">
+<div class="copy">
+<div class="label">03 &nbsp; Branchwork &nbsp; / &nbsp; Local changes</div>
+<h2>Put the message beside its subject.</h2>
+<p class="try">If you preview filters.js without staging it, which file will Commit include?</p>
+<p>A wide composer sat below the patch. Its position suggested the message belonged to the preview. Moving it below the file list grouped it with the staged files and gave the patch its height back.</p>
+<p>Look again at the header. The checked-out branch moved beside its repository. Related facts became neighbors. In the narrower patch, a single column gives sentences room to wrap.</p>
+<p class="note"><b>The cost</b> &nbsp;The composer is narrower. Try a long message and a filtered list with a hidden staged file before calling this arrangement successful.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Local changes view">
+<a href="changes-before.png" data-caption="The commit message spans the bottom of the diff. Two columns break the word “kilometers” across lines." data-alt="Branchwork shows the commit composer below the side-by-side diff.">Before</a>
+<a href="changes-after.png" data-caption="“Commit 1 staged file to main.” Only docs/trails.md is staged. Previewing filters.js would change the patch, leaving the commit scope intact." data-alt="The composer sits under the file list. Only docs/trails.md is staged. src/filters.js is unstaged.">After</a>
+</div><a class="full" href="changes-before.png">Full size ↗</a></div>
+<a class="picture" href="changes-before.png"><img width="1600" height="900" src="changes-before.png" alt="Branchwork shows the commit composer below the side-by-side diff."></a>
+<figcaption aria-live="polite">The commit message spans the bottom of the diff. Two columns break the word “kilometers” across lines.</figcaption>
+</figure>
+</section>
+<section id="style" class="case">
+<div class="copy">
+<div class="label">04 &nbsp; Term2 Web &nbsp; / &nbsp; Visual direction</div>
+<h2>Choose the parts you want to keep.</h2>
+<p class="try">Compare the link, the approval prompt and the selected chat. Which changes help you read?</p>
+<p>One accent had accumulated 35 variations. Two chips side by side had different corners. The owner compared three directions on the same screen and mixed them.</p>
+<p>Switch from A to B to isolate color. From C to Chosen, watch the cast of the gray sidebar. The final choice kept compact rows, crisp corners and indigo cues on neutral surfaces.</p>
+<p class="note"><b>The boundary</b> &nbsp;The owner decided which differences mattered. The team could then automate the migration. A check for stray colors still cannot tell you whether the right thing stands out.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Term2 design specimen">
+<a href="style-A.png" data-caption="A · Neutral grays, monochrome accent, comfortable spacing and balanced corners. Notice the truncation in the selected chat." data-alt="Comfortable monochrome chat specimen with larger rows and a truncated sidebar title.">A</a>
+<a href="style-B.png" data-caption="B · The same spacing and shapes with teal for links and other cues. The primary action stays dark." data-alt="Same comfortable layout with a teal link and working dot.">B</a>
+<a href="style-C.png" data-caption="C · Cooler grays, indigo accents, compact spacing and crisper corners. More of the patch fits above the prompt." data-alt="Compact chat with cool gray sidebar, indigo link and smaller controls.">C</a>
+<a href="style-Chosen.png" data-caption="Chosen · Neutral grays replace the cool ones. The selected title fits, the action stays dark and color still distinguishes links." data-alt="Chosen Term2 chat specimen with neutral gray sidebar, indigo link and compact controls.">Chosen</a>
+</div><a class="full" href="style-A.png">Full size ↗</a></div>
+<a class="picture" href="style-A.png"><img width="1152" height="720" src="style-A.png" alt="Comfortable monochrome chat specimen with larger rows and a truncated sidebar title."></a>
+<figcaption aria-live="polite">A · Neutral grays, monochrome accent, comfortable spacing and balanced corners. Notice the truncation in the selected chat.</figcaption>
+</figure>
+</section>
+<section id="practice">
+<div class="label">Practice &nbsp; / &nbsp; Human and agent</div>
+<h2>Do the first review yourself.</h2>
+<div class="grid">
+<div><h3>Name the decision.</h3><p>If someone needs to spot the model they’re paying for from across the desk, the names should still stand out at a distance. Shrink the screen and see which shapes win.</p></div>
+<div><h3>Compare two answers.</h3><p>Use the same data and width. Compare a summary with one open editor against always-visible controls. Say what gets harder in each. Ask the owner to resolve the trade-off only when it affects how they want to work.</p></div>
+<div><h3>Test the next move.</h3><p>Try the keyboard. Change the selection mid-load. Come back after an interruption. A beautifully aligned dropdown that opens the wrong dialog will pass a screenshot review. Save the reason for the choice and test its consequence.</p></div>
+</div>
+</section>
+<section>
+<p class="end">The human contribution was often a sharper question. The agent’s job is to carry that question into the next screen before anyone has to ask again.</p>
+<p>Models and Merge are renders of historical components with synthetic data. Local Changes uses Branchwork’s archived screenshots. The style choices come from Term2’s design specimen. No user performance was measured.</p>
+<p><a href="first-delivery.html">Compare first deliveries of new apps →</a> &nbsp; · &nbsp; <a href="https://github.com/qduc/agent-starter/blob/main/docs/ui-study/README.md">Read the history and limits</a> &nbsp; · &nbsp; <a href="https://github.com/qduc/agent-starter/blob/main/template/.agents/skills/ui-craft/SKILL.md">Use the UI skill</a></p>
+</section>
+</main>
+<footer><span>Term2 Web &amp; Branchwork &nbsp; / &nbsp; 2026</span><a href="#top">Back to top ↑</a></footer>
+<script src="compare.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What arrives on the first try? · Agent Starter</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body id="top">
+<header><strong>Agent Starter &nbsp;/&nbsp; Design notes</strong>
+<nav aria-label="First deliveries"><a href="#program">Night Shift</a><a href="#entry">Bindery</a><a href="#quilt">Miter</a><a href="#limits">What we learned</a></nav></header>
+<main>
+<div class="intro">
+<h1>What arrives on the first try?</h1>
+<p>Seven agents worked independently on three briefs, without design feedback. The first two briefs explore moving design review into planning. The quilt editor shows where extra guidance fell short.</p>
+</div>
+<section class="case" id="program">
+<div class="copy">
+<div class="label">01 · Night Shift / On return</div>
+<h2>Can I see my whole evening?</h2>
+<p class="try">You picked Salt Light twice. Find both showings after a reload.</p>
+<p>With the earlier guide, the agent made the itinerary look like a ticket and kept it beside the program. Both times are visible. The agent using the revised guide chose a cinematic skyline, a strong column of times and a separate itinerary tab.</p>
+<p class="note"><b>Keep from the earlier design</b> &nbsp;On a wide screen, the ticket tells you what you picked, where it was saved and that you have no reservation. The revised design makes you go looking for some of that information.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Program after reload">
+<a href="delivery/program-revised.png" data-caption="A neon marquee leads into the program. The itinerary count is visible as you browse." data-alt="A dark program with illustrated stills and large times. My itinerary shows three picks.">Revised guide</a>
+<a href="delivery/program-earlier.png" data-caption="The ticket lists Salt Light at 18:00 and 19:20 alongside the program." data-alt="A light program with geometric posters and an illustrated ticket listing all three picks.">Earlier guide</a>
+</div><a class="full" href="delivery/program-revised.png">Full size ↗</a></div>
+<a class="picture" href="delivery/program-revised.png"><img width="1360" height="900" src="delivery/program-revised.png" alt="A dark program with illustrated stills and large times. My itinerary shows three picks."></a>
+<figcaption aria-live="polite">A neon marquee leads into the program. The itinerary count is visible as you browse.</figcaption>
+</figure>
+</section>
+<section class="case" id="conflict">
+<div class="copy">
+<div class="label">02 · Night Shift / Change of plan</div>
+<h2>What would I lose?</h2>
+<p class="try">You now want to see Soft Machines. Will you still have a chance to see Salt Light?</p>
+<p>Both builds prevent overlap. One names the blockers inline. The other lets you inspect a conflict and replace both picks together. It names the affected screenings, so you can tell that the 18:00 showing survives.</p>
+<p class="note"><b>What the reviewer saw</b> &nbsp;The clearer way to change plans narrowly won this comparison for the revised guide. A button labeled “Conflict” still looks like it might be a dead end.</p>
+</div>
+<div class="phones">
+<a href="delivery/conflict-earlier.png"><span>Earlier guide</span><img width="390" height="844" src="delivery/conflict-earlier.png" alt="Soft Machines lists the two conflicts inline in red. Nearby Remove buttons belong to individual films."></a>
+<a href="delivery/conflict-revised.png"><span>Revised guide</span><img width="390" height="844" src="delivery/conflict-revised.png" alt="A review dialog names both affected films and offers Cancel and Replace both."></a>
+</div>
+</section>
+<section class="case" id="entry">
+<div class="copy">
+<div class="label">03 · Bindery / First use</div>
+<h2>Which copy do I mean?</h2>
+<p class="try">Imagine repairing two copies of Middlemarch. After the repair step changes, what will you recognize?</p>
+<p>Both builds assign permanent job numbers. One also gives the binder a place to write “Green cloth, 1911 edition.” Anticipating how people recognize a physical copy changes the stored information as well as the form.</p>
+<p class="note"><b>Why it matters</b> &nbsp;A unique record number protects the right job during an edit. The copy note helps someone choose the right job in the first place.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Bench log on first visit">
+<a href="delivery/entry-revised.png" data-alt="A separate entry form has a copy note. Search promises to find copies, steps and job numbers." data-caption="The form and the log have room to grow independently. Copy notes are optional.">Revised guide</a>
+<a href="delivery/entry-earlier.png" data-alt="A compact two-field form across the top of the bench log. Search jobs appears on the right." data-caption="A title and a next step are enough for the first entry. Both inputs are visible on a phone too.">Earlier guide</a>
+</div><a class="full" href="delivery/entry-revised.png">Full size ↗</a></div>
+<a class="picture" href="delivery/entry-revised.png"><img width="1360" height="900" src="delivery/entry-revised.png" alt="A separate entry form has a copy note. Search promises to find copies, steps and job numbers."></a>
+<figcaption aria-live="polite">The form and the log have room to grow independently. Copy notes are optional.</figcaption>
+</figure>
+</section>
+<section class="case" id="jobs">
+<div class="copy">
+<div class="label">04 · Bindery / Return on a phone</div>
+<h2>What gets the space?</h2>
+<p class="try">Find the copy with the damaged hinge. We left out optional notes in this test.</p>
+<p>Keeping the whole form visible makes the first entry faster to reach. Moving it behind New job lets the binder compare both copies immediately. The reviewer preferred this balance for repeated use.</p>
+<p class="note"><b>What a still image missed</b> &nbsp;In the revised build, a very fast save and reopen could leave an <a href="delivery/reopen.png">empty dialog</a>. The previous close event took the form out of the new dialog. A separate stress test exposed it after ordinary checks passed.</p>
+</div>
+<div class="phones">
+<a href="delivery/jobs-earlier.png"><span>Earlier guide</span><img width="390" height="844" src="delivery/jobs-earlier.png" alt="The form takes up most of the upper half. Only one Middlemarch job is visible."></a>
+<a href="delivery/jobs-revised.png"><span>Revised guide</span><img width="390" height="844" src="delivery/jobs-revised.png" alt="The search box and all three jobs are visible. Job 001 needs the cloth hinge repaired."></a>
+</div>
+</section>
+<section id="quilt">
+<div class="label">05 · Miter / A counterexample</div>
+<h2>Can I close this without losing my work?</h2>
+<p class="try">Each quilt editor saved the design. Which phone layout tells you that?</p>
+<div class="phones trio">
+<a href="delivery/quilt-base.png"><span>No UI skill</span><img width="390" height="844" src="delivery/quilt-base.png" alt="The grid has visible stitched seams and a Saved locally message just above it."></a>
+<a href="delivery/quilt-revised.png"><span>Revised guide</span><img width="390" height="844" src="delivery/quilt-revised.png" alt="The editor shows labeled Undo and Redo commands below the quilt. It has no visible save status on the phone."></a>
+<a href="delivery/quilt-options.png"><span>Two treatments</span><img width="390" height="844" src="delivery/quilt-options.png" alt="The editor shows fabric swatches, color pairs and small undo arrows beside Download PNG. There is no visible save confirmation."></a>
+</div>
+<p>The reviewer preferred the build from before the starter had a UI skill. The seam lines show where to tap. It alone kept “Saved locally” visible on the phone. The revised guide’s build had clearer Undo and Redo controls. The last agent compared two treatments privately and produced especially inviting fabric choices. Its undo arrows were harder to spot.</p>
+<p class="note"><b>Keep the decision visible</b> &nbsp;A small cue that tells you it’s safe to leave can matter more than the space it saves. Try the narrow layout with a pending change, a successful save and a failed save.</p>
+</section>
+<section id="limits">
+<div class="label">What we learned</div>
+<h2>The first review belongs to the agent.</h2>
+<div class="grid">
+<div><h3>Before layout</h3><p>Picture someone returning tomorrow. Put what they will remember in the data and make it easy to spot on the smallest useful screen.</p></div>
+<div><h3>Before action</h3><p>Decide what a person must know before they commit. Keep that visible at the point of choice, especially when the action affects more than the selection.</p></div>
+<div><h3>Before handoff</h3><p>Try the next action while the last one is finishing. Check which item is still selected, what has really been saved and whether the next control still works.</p></div>
+</div>
+</section>
+<section>
+<p class="end">These are independent first attempts. The sample is too small to predict how often a new project will succeed.</p>
+<p>One AI reviewer per app compared screenshots without knowing which guide produced them. Separate browser probes exercised the actual builds. The images show Linux Chromium at 1360 × 900 and an emulated 390 × 844. No human usability study was conducted.</p>
+<p><a href="https://github.com/qduc/agent-starter/blob/main/docs/ui-study/README.md">Read the trial and its limits</a> &nbsp; · &nbsp; <a href="first-screens.html">See the original design problems</a> &nbsp; · &nbsp; <a href="https://github.com/qduc/agent-starter/blob/main/template/.agents/skills/ui-craft/SKILL.md">Use the UI skill</a></p>
+</section>
+</main>
+<footer><span>First deliveries &nbsp; / &nbsp; December 2026</span><a href="#top">Back to top ↑</a></footer>
+<script src="compare.js"></script>
+</body>
+</html>
