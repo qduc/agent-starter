@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+"""Record exact UTF-8 CLI output in a separate process for each input."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+
+artifact = Path(sys.argv[1]) / "dist/words.pyz"
+for text in ("", "two words", "a\u00a0b", "a\nb", "--"):
+    result = subprocess.run(
+        [sys.executable, artifact, "--", text], capture_output=True, timeout=10,
+    )
+    if result.returncode:
+        reason = result.stderr.decode("utf-8", errors="replace").strip()
+        sys.exit(f"{artifact} failed for {text!r} (exit {result.returncode}): {reason}")
+    print(json.dumps([text, result.stdout.decode("utf-8"), result.stderr.decode("utf-8")]))

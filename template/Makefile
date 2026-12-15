@@ -1,4 +1,4 @@
-.PHONY: help setup run build test check
+.PHONY: help setup run build test check compare
 
 help:
 	@echo 'make setup  Prepare dependencies for this checkout'
@@ -6,6 +6,7 @@ help:
 	@echo 'make build  Produce the artifact used by tests'
 	@echo 'make test   Run behavioral tests'
 	@echo 'make check  Run the same verification as CI'
+	@echo 'make compare BASE=../before PROBE=./probe  Compare two builds'
 
 # Replace these targets with real recipes as part of the first feature.
 # Use a separate rule for each. Remove inapplicable targets and help lines.
@@ -17,3 +18,7 @@ setup run build test:
 check:
 	$(MAKE) build
 	$(MAKE) test
+
+# Optional. Run from a trusted checkout with two independently built trees.
+compare:
+	@sh scripts/compare.sh

@@ -2,6 +2,15 @@
 
 Create a project where a new coding agent can find the user goal, follow a
 request through the code, run the same checks as CI and explain what it verified.
+Use the hardening guide as real failures emerge. Measure agent performance
+when deciding how much work to delegate.
+
+| When | Start here |
+| --- | --- |
+| Starting a project | [Generate a repository](#start-a-project) |
+| An agent missed a requirement or repeated a mistake | [Prevent the next failure](template/docs/hardening.md) |
+| A refactor must preserve behavior | [Compare two builds](#compare-two-builds) |
+| Deciding whether to reduce review | [Readiness assessment](template/docs/readiness.md) and [paired trial tool](tools/README.md) |
 
 ## Start a project
 
@@ -46,16 +55,21 @@ GitHub Actions, wire the commands before the first push to avoid a red run.
 | [Makefile](template/Makefile) and [workflow](template/.github/workflows/check.yml) | Local command names and the exact sequence CI runs |
 | [Architecture](template/docs/architecture.md) and [decisions](template/docs/decisions.md) | Where behavior lives and why important trade-offs were made |
 | [verify-change](template/.agents/skills/verify-change/SKILL.md) | A task-specific skill, also readable as plain Markdown |
+| [Hardening](template/docs/hardening.md) and [readiness](template/docs/readiness.md) | How to prevent a repeat failure, [compare builds](template/scripts/compare.sh) and assess independent delivery |
 | [.gitignore](template/.gitignore) | Local environment files, scratch handoffs and worktrees |
 
-[How Term2 and Branchwork informed these defaults](docs/practices.md)
+[How Term2, Branchwork and Legacis informed these defaults](docs/practices.md)
 explains which conventions carried over and which remain project-specific.
 
-## Try the commands on a working example
+## Compare two builds
 
-The [Python CLI](examples/python-cli/) counts words in a single argument.
-It illustrates building an artifact and testing its public behavior. It stays
-out of generated projects. From the starter root run
+Generated projects include `make compare`. Give it two built directories and
+one trusted executable that observes each through the same public interface.
+The [probe contract](template/docs/hardening.md) works across languages.
+
+Try the [word-count CLI](examples/python-cli/) from the starter root.
+This example keeps CLI dependencies out of the word counter. It exercises
+the packaged artifact and checks the import rule independently.
 
 ```sh
 make -C examples/python-cli setup
@@ -63,13 +77,37 @@ make -C examples/python-cli run
 make -C examples/python-cli check
 ```
 
-The run prints `2`. The tests check repeated whitespace and a missing argument.
-For a Python project adapting this example, ignore `dist/` and `__pycache__/`
-and document the supported interpreter in the generated README.
+The run prints `2`. To exercise a regression that passes both checks, run
+
+```sh
+python3 -m unittest discover -v -s tests -k test_compare_catches
+```
+
+This test builds two disposable copies. One mishandles nonbreaking spaces.
+The [independent probe](examples/python-cli/probe) reports two words in the
+original and one in the modified copy. The test passes only if the comparison
+fails with that specific difference. The example stays outside new projects.
+
+## Measure agent performance
+
+For consequential changes to how agents work, use the generated
+[readiness guide](template/docs/readiness.md) to plan a small paired trial.
+Have a separate evaluator record outcomes, then from the starter run
+
+```sh
+python3 tools/assess.py trial.csv
+```
+
+The [CSV example and field definitions](tools/README.md) show how to track
+behavior, regressions, constraints, assistance and review time separately.
+The tool summarizes recorded evidence. It cannot run agents or verify who
+graded them. Keep the evaluator and withheld cases outside the worker's
+checkout. Ordinary feature work needs no trial log or Python dependency.
 
 ## Maintain this starter
 
-Run `make setup && make check` with Python 3.9+, Git, Make and a POSIX shell.
+Run `make setup && make check` with Python 3.9+, Git, Make, a POSIX shell,
+`mktemp`, `grep` and `diff`.
 The standard-library tests create temporary projects, exercise the CLI and
 Git ignore rules, and prove that a broken example fails verification.
 Run one test with

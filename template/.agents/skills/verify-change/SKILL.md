@@ -19,6 +19,7 @@ description: Plan and run verification for a behavior change or regression fix, 
 | Command or API | Run the built entry point with valid and rejected input. Check output, status and side effects. | Source-only tests miss packaging errors. |
 | UI | Drive the running interface through the action, cancellation and retry. Check focus and saved state. | Browser checks miss native integration. |
 | Persistence | Load an older fixture, interrupt a write, reopen and compare data. | A successful save can still lose prior state. |
+| Refactor | [Compare builds](../../../docs/hardening.md) on identical cases, including defaults and errors. | Both builds can share the same defect. |
 | Verification rule | Break the protected behavior in a disposable copy and check the diagnostic. Restore and rerun. | An unrelated failure can look like detection. |
 
 4. Run `make check` after the last relevant edit. For failures, capture the
@@ -27,7 +28,7 @@ description: Plan and run verification for a behavior change or regression fix, 
 5. For irreversible, high-impact or cross-cutting changes, seek an independent
    check from the acceptance criteria when available. Give the reviewer the
    revision, constraints and fixture, leaving them free to choose the probe.
-   Report missing independent coverage.
-6. Hand off the revision or dirty state, commands, observed results, skipped
-   boundaries and remaining risk. If work pauses, leave the next concrete
-   action and reproduction steps in `.handoff/` for local continuation.
+   Keep acceptance probes outside the patch. Report missing independent coverage.
+6. Report requested behavior, regressions and rule compliance separately.
+   Include the revision or dirty state, commands, skipped checks and risk.
+   If work pauses, leave the next action and reproduction steps in `.handoff/`.

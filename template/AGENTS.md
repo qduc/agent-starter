@@ -35,6 +35,9 @@ first working version instructions as part of the first feature.
   changes. Run focused checks while iterating, then `make check`. Diagnose
   failures before modifying a guard. Keep assertions that protect intended
   behavior. If a guarantee changes, update its rationale and test together.
+- After a serious miss or repeated correction, [prevent a repeat](docs/hardening.md).
+  Prove the change catches the mistake and accepts a valid alternative.
+  [Assess readiness](docs/readiness.md) before reducing review.
 - Keep entry points, public contracts and user instructions current. Record
   durable trade-offs and useful failure lessons near the affected area. Keep
   temporary evidence in ignored `.handoff/` and skip routine success logs.

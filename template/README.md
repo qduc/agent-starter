@@ -25,3 +25,10 @@ needs Make and a POSIX shell. No application stack has been selected.
    a focused test command and any platform limits. Update the
    [architecture map](docs/architecture.md) and record significant
    [decisions](docs/decisions.md).
+
+## Maintaining behavior
+
+Use the [hardening guide](docs/hardening.md) for recurring failures and
+`make compare` for behavior-preserving changes. Use the
+[readiness assessment](docs/readiness.md) when deciding which workflows
+agents can handle independently.

@@ -17,6 +17,9 @@ FILES = (
     "README.md",
     "docs/architecture.md",
     "docs/decisions.md",
+    "docs/hardening.md",
+    "docs/readiness.md",
+    "scripts/compare.sh",
 )
 
 

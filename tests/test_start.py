@@ -10,6 +10,7 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+EXAMPLE = ROOT / "examples/python-cli"
 
 
 class StarterTest(unittest.TestCase):
@@ -23,7 +24,8 @@ class StarterTest(unittest.TestCase):
         # Git in a hook can otherwise target the caller's repository and index.
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
-        for key in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL", "GNUMAKEFLAGS"):
+        for key in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL", "GNUMAKEFLAGS",
+                    "BASE", "CANDIDATE", "PROBE"):
             env.pop(key, None)
         result = subprocess.run(
             args, cwd=cwd or self.base, env=env, text=True,
@@ -54,6 +56,7 @@ class StarterTest(unittest.TestCase):
                 self.assertTrue(target.is_file(), link)
         self.assertFalse((self.project / ".git").exists())
         self.assertFalse((self.project / "start.py").exists())
+        self.assertFalse((self.project / "tools").exists())
 
     def test_refuses_existing_destination(self):
         self.generate()
@@ -109,12 +112,15 @@ class StarterTest(unittest.TestCase):
             with self.subTest(target=target):
                 self.assertIn("not configured", self.make(target, fails=True))
 
+    def install_example(self, directory):
+        for name in ("Makefile", "src/__main__.py", "src/words.py",
+                     "test_cli.py", "test_boundary.py"):
+            (directory / name).parent.mkdir(exist_ok=True, parents=True)
+            shutil.copyfile(EXAMPLE / name, directory / name)
+
     def test_working_example_detects_a_regression(self):
         self.generate()
-        example = ROOT / "examples/python-cli"
-        for name in ("Makefile", "src/__main__.py", "test_cli.py"):
-            (self.project / name).parent.mkdir(exist_ok=True)
-            shutil.copyfile(example / name, self.project / name)
+        self.install_example(self.project)
         self.make("setup")
         self.assertEqual(self.make("run").strip(), "2")
         self.assertIn("Ran 2 tests", self.make("check"))
@@ -123,3 +129,79 @@ class StarterTest(unittest.TestCase):
         output = self.make("check", fails=True)
         self.assertIn("FAIL: test_repeated_whitespace", output)
         self.assertIn("AssertionError", output)
+
+    def test_import_guard_rejects_a_cli_dependency_even_when_behavior_passes(self):
+        self.generate()
+        self.install_example(self.project)
+        source = self.project / "src/words.py"
+        source.write_text("import argparse as cli\n" + source.read_text())
+        self.make("test")
+        output = self.make("check", fails=True)
+        self.assertIn("src/words.py:1 imports argparse", output)
+
+    def test_compare_catches_a_change_that_passes_both_local_checks(self):
+        self.generate()
+        before = self.base / "old build"
+        after = self.base / "new build"
+        for tree in (before, after):
+            self.install_example(tree)
+            self.command("make", "check", cwd=tree)
+        compare = (
+            "make", "compare", f"PROBE={EXAMPLE / 'probe'}",
+            f"BASE={before}", f"CANDIDATE={after}",
+        )
+        self.assertIn("behavior matched", self.command(*compare, cwd=self.project))
+        # Model a refactor that recognizes only ASCII whitespace.
+        source = after / "src/words.py"
+        source.write_text(
+            'import re\ndef count(text):\n    return len(re.findall(r"\\S+", text, re.ASCII))\n'
+        )
+        self.command("make", "check", cwd=after)
+        output = self.command(*compare, cwd=self.project, fails=True)
+        self.assertIn(r'-["a\u00a0b", "2\n"', output)
+        self.assertIn(r'+["a\u00a0b", "1\n"', output)
+
+    def test_compare_rejects_invalid_evidence_and_isolates_state(self):
+        self.generate()
+        probe = self.project / "my probe"
+        before = self.base / "before"
+        before.mkdir()
+        scratch = self.base / "scratch"
+        scratch.mkdir()
+        args = ("make", "compare", "PROBE=my probe", f"TMPDIR={scratch}")
+        self.assertIn("Usage: make compare", self.make("compare", fails=True))
+        probe.write_text('#!/bin/sh\nset -eu\ntest ! -f "$HOME/seen"\ntouch "$HOME/seen"\necho ok\n')
+        probe.chmod(0o755)
+        same = self.command(*args, "BASE=.", cwd=self.project, fails=True)
+        self.assertIn("distinct build directories", same)
+        self.command(*args, "BASE=../before", cwd=self.project)
+        for command, reason in [
+            ("echo ' '", "baseline probe produced no observations"),
+            ("echo partial; exit 1", "baseline probe failed"),
+            ('echo ok; test ! -f "$1/AGENTS.md"', "candidate probe failed"),
+        ]:
+            with self.subTest(command=command):
+                probe.write_text("#!/bin/sh\n" + command + "\n")
+                result = self.command(*args, "BASE=../before", cwd=self.project, fails=True)
+                self.assertIn(reason, result)
+                self.assertEqual(list(scratch.iterdir()), [])
+
+    def test_probe_reports_child_diagnostics_and_preserves_line_endings(self):
+        self.generate()
+        before = self.base / "before"
+        after = self.base / "after"
+        for tree in (before, after):
+            (tree / "dist").mkdir(parents=True)
+        (before / "dist/words.pyz").write_text("print(2)\n")
+        artifact = after / "dist/words.pyz"
+        compare = (
+            "make", "compare", f"PROBE={EXAMPLE / 'probe'}",
+            f"BASE={before}", f"CANDIDATE={after}",
+        )
+        artifact.write_text("raise SystemExit('cannot read input')\n")
+        output = self.command(*compare, cwd=self.project, fails=True)
+        self.assertIn("failed for '' (exit 1): cannot read input", output)
+        self.assertIn("candidate probe failed", output)
+        artifact.write_text("print(2, end='\\r\\n')\n")
+        output = self.command(*compare, cwd=self.project, fails=True)
+        self.assertIn(r'+["", "2\r\n"', output)

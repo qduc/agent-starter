@@ -17,3 +17,4 @@ test: build
 	python3 -m unittest -v test_cli
 
 check: test
+	python3 -m unittest -v test_boundary

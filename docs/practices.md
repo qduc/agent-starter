@@ -1,9 +1,10 @@
-# What carries over from Term2 and Branchwork
+# What carries over from Term2, Branchwork and Legacis
 
 These are source paths in the local repositories. The review used Term2 at
 `c9162109f` and Branchwork at `c61662a` as reference points. Branchwork had
-local edits to its Makefile and README. The starter has no runtime dependency
-on either repository.
+local edits to its Makefile and README. The Legacis references below use its
+two recorded rounds on Numeral.js and accounting.js. Generated projects
+run independently of all three repositories.
 
 | Practice | Evidence in the source repositories | Adaptation |
 | --- | --- | --- |
@@ -13,6 +14,30 @@ on either repository.
 | Separate concurrent writers and test data | Term2’s `AGENTS.md` describes builds replacing artifacts while tests read them. Branchwork’s `tests/native_linux_smoke.py` isolates settings. | Give writers independent outputs, build before testing and run destructive scenarios only on disposable fixtures. |
 | Keep checks reproducible | Term2’s `scripts/run-ci-lane.mjs` exposes CI locally. Branchwork’s `Makefile` and `.github/workflows/desktop.yml` cover different scopes. | [CI](../template/.github/workflows/check.yml) calls the same setup and check targets as developers. Document extra platform requirements. |
 | Test the checks | Term2’s `scripts/prove-checks.sh` expects a specific failure. `scripts/gates/rules.mjs` explains remedies. | The [starter tests](../tests/test_start.py) deliberately break an example in a disposable directory and check the reason. |
+
+## What Legacis changes
+
+In `evidence/results.md`, first-round smaller-model attempts passing every
+requirement rose from 5/18 to 8/18. Requested behavior fell from 13/18 to
+10/18. Architecture violations fell from 10 to 1. The transfer repository
+lost two full successes. In `evidence/revision-results.md`, six fresh tickets
+produced 3 versus 4 full successes with 5 behavior passes on each side.
+These small, mixed results motivate separate measures for correctness and
+compliance. They provide no estimate of this starter's effect on new projects.
+
+- **Test compatibility before refactoring.** In `docs/protocol.md`, two
+  arithmetic refactors passed upstream tests but each differed on 125 of
+  2,898 observations. [Compare builds](../template/scripts/compare.sh) with
+  a probe that exercises defaults, errors and caller-visible effects.
+- **Learn from concrete failures.** The [hardening guide](../template/docs/hardening.md)
+  adapts `docs/playbook.md`. Require a correct alternative and a plausible
+  wrong change before enforcing a new rule. The [example](../examples/python-cli/test_boundary.py)
+  checks a specific import boundary independently of user behavior.
+- **Evaluate the workflow separately.** The [readiness guide](../template/docs/readiness.md)
+  adapts `docs/readiness.md`. The [paired trial tool](../tools/README.md)
+  summarizes independent judgments. Keep hidden cases and the original
+  acceptance criteria outside the worker's control. Replaying past failures
+  tests detection. Fresh tasks test transfer.
 
 ## Defaults we left out
 
