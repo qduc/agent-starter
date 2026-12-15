@@ -8,6 +8,7 @@ when deciding how much work to delegate.
 | When | Start here |
 | --- | --- |
 | Starting a project | [Generate a repository](#start-a-project) |
+| Designing or reviewing an interface | [Interactive comparisons](docs/ui-study/index.html) · [Design history](docs/ui-study/README.md) · [UI skill](template/.agents/skills/ui-craft/SKILL.md) |
 | An agent missed a requirement or repeated a mistake | [Prevent the next failure](template/docs/hardening.md) |
 | A refactor must preserve behavior | [Compare two builds](#compare-two-builds) |
 | Deciding whether to reduce review | [Readiness assessment](template/docs/readiness.md) and [paired trial tool](tools/README.md) |
@@ -54,12 +55,25 @@ GitHub Actions, wire the commands before the first push to avoid a red run.
 | [AGENTS.md](template/AGENTS.md) | Scope, ownership, parallel work, verification and handoff. [CLAUDE.md](template/CLAUDE.md) imports it. |
 | [Makefile](template/Makefile) and [workflow](template/.github/workflows/check.yml) | Local command names and the exact sequence CI runs |
 | [Architecture](template/docs/architecture.md) and [decisions](template/docs/decisions.md) | Where behavior lives and why important trade-offs were made |
+| [ui-craft](template/.agents/skills/ui-craft/SKILL.md) and [case notes](template/docs/ui-judgment.md) | How to prioritize content, compare visual directions, interpret feedback and check the real workflow |
 | [verify-change](template/.agents/skills/verify-change/SKILL.md) | A task-specific skill, also readable as plain Markdown |
 | [Hardening](template/docs/hardening.md) and [readiness](template/docs/readiness.md) | How to prevent a repeat failure, [compare builds](template/scripts/compare.sh) and assess independent delivery |
 | [.gitignore](template/.gitignore) | Local environment files, scratch handoffs and worktrees |
 
 [How Term2, Branchwork and Legacis informed these defaults](docs/practices.md)
 explains which conventions carried over and which remain project-specific.
+
+## Study a design decision
+
+Open [Where should my eye focus?](docs/ui-study/index.html) locally in a
+browser. Compare four decisions from Term2 Web and Branchwork. Try finding
+the active model, resolving a blocked merge and identifying what a commit
+covers. Then compare three visual directions with the owner's final choice.
+
+The [research notes](docs/ui-study/README.md) trace the decisions to the
+original revisions and distinguish owner feedback from interpretation. New
+projects get the UI skill and short case notes. The historical screenshots
+stay in this starter.
 
 ## Compare two builds
 

@@ -17,7 +17,7 @@ description: Plan and run verification for a behavior change or regression fix, 
 | Change | Useful evidence | Common blind spot |
 | --- | --- | --- |
 | Command or API | Run the built entry point with valid and rejected input. Check output, status and side effects. | Source-only tests miss packaging errors. |
-| UI | Drive the running interface through the action, cancellation and retry. Check focus and saved state. | Browser checks miss native integration. |
+| UI | [Compare rendered states](../ui-craft/SKILL.md). Try the action, cancellation and retry. Check focus and saved state. | A screenshot misses broken interactions. Browser checks miss native integration. |
 | Persistence | Load an older fixture, interrupt a write, reopen and compare data. | A successful save can still lose prior state. |
 | Refactor | [Compare builds](../../../docs/hardening.md) on identical cases, including defaults and errors. | Both builds can share the same defect. |
 | Verification rule | Break the protected behavior in a disposable copy and check the diagnostic. Restore and rerun. | An unrelated failure can look like detection. |

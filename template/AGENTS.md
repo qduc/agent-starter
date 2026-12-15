@@ -20,7 +20,8 @@ first working version instructions as part of the first feature.
   what the change makes obsolete. Prefer the project's existing abstractions.
 - Walk the user's path through success, interruption, failure and recovery.
   Preserve saved data, defaults and preferences unless the change requires
-  migration. For UI work, verify keyboard access and where focus returns.
+  migration. For UI work, use [ui-craft](.agents/skills/ui-craft/SKILL.md)
+  and verify keyboard access and where focus returns.
 - Use disposable data for writes during verification. Keep secrets, local
   settings and private evidence out of version control. Confirm authority
   before destructive changes, external publication or deployment.

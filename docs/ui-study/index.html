@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where should my eye focus? · Term2 Web and Branchwork</title>
+<style>
+:root{--paper:#f8f7f2;--ink:#212421;--muted:#585e5b;--rule:#cccec6;--accent:#943c26}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 clamp(18px,5vw,88px);max-width:1560px;background:var(--paper);color:var(--ink);font:16px/1.57 system-ui,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover,button:hover{color:var(--accent)}
+:focus-visible{outline:3px solid #165db4;outline-offset:4px}
+header,footer,.bar,nav{display:flex;align-items:baseline;justify-content:space-between;gap:1em;flex-wrap:wrap}
+header{padding:24px 0 16px;border-bottom:1px solid}
+header strong,.label,footer{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase}
+nav{font-size:14px;gap:1.5em}
+nav a{text-decoration:none}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font:normal 2.2rem/1.08 Georgia,'Times New Roman',serif;letter-spacing:-.035em;text-wrap:balance}
+h1{font-size:clamp(2.75rem,6vw,6.5rem);letter-spacing:-.053em}
+.intro{padding:clamp(24px,4vw,56px) 0}
+.intro p{font-size:clamp(1rem,1.45vw,1.3rem);max-width:70ch;margin-top:16px;color:var(--muted)}
+section{padding:36px 0 54px;border-top:1px solid var(--rule);scroll-margin-top:8px}
+.case{display:grid;grid-template-columns: minmax(255px, .85fr) minmax(0,2fr);gap:clamp(24px,4.5vw,78px)}
+.label{color:var(--accent);margin-bottom:18px}
+h2{font-size:clamp(2rem,3.1vw,3.3rem)}
+p+p,h2+p,h3+p{margin-top:1em}
+.copy p{max-width:40ch}
+.try{font-weight:600}
+.note{font-size:14px;color:var(--muted);border-left:2px solid var(--accent);padding-left:14px}
+.bar{padding-bottom:12px;align-items:center;gap:6px;font-size:14px}
+.options{display:flex;gap:4px;flex-wrap:wrap}
+button,.options a{font:inherit;background:transparent;border:0;padding:8px 12px;text-decoration:none;cursor:pointer;color:var(--muted)}
+button[aria-pressed=true]{background:var(--ink);color:white;border-radius:3px}
+.full{color:var(--muted);margin-left:auto}
+figure img{display:block;width:100%;height:auto;border:1px solid #24252230}
+.picture{display:block;cursor:zoom-in}
+figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:12px;max-width:80ch}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4vw;margin-top:32px}
+h3{font-size:1.7rem;letter-spacing:-.025em}
+.end{max-width:66ch;font:normal clamp(1.3rem,2vw,1.8rem)/1.4 Georgia,serif}
+footer{padding:22px 0 36px;border-top:1px solid}
+@media(max-width:880px){
+.case,.grid{grid-template-columns:1fr;gap:24px}
+.copy{display:contents}
+.copy p{max-width:66ch;margin:0}
+.case>figure,.case>.placeholder{grid-row:4}
+.label{margin:0}
+.case{gap:15px}
+header{gap:10px}nav{gap:16px;font-size:13px}
+section{padding:28px 0 36px}
+}
+@media(max-width:480px){button,.options a{padding:8px}.bar{font-size:13px}.full{margin-left:0}}
+dialog{padding:0;border:none;max-width:96vw;max-height:96vh;background:var(--paper);color:var(--ink)}
+dialog::backdrop{background:#161615cf}
+dialog .bar{padding:8px 12px;gap:4px}
+dialog .full{color:var(--ink);font-weight:600}
+dialog .picture{overflow:auto;max-height:calc(96vh - 110px);cursor:zoom-out;display:block}
+dialog img{width:auto;max-width:none}
+dialog figcaption{display:none}
+body:has(dialog[open]){overflow:hidden}
+@media print{.case{break-inside:avoid}.bar,nav{display:none}figure img{max-height:420px;object-fit:contain}}
+</style>
+</head>
+<body id="top">
+<header><strong>Agent Starter &nbsp;/&nbsp; Design notes</strong>
+<nav aria-label="Studies"><a href="#models">Models</a><a href="#merge">Merge</a><a href="#changes">Local changes</a><a href="#style">Style</a><a href="#practice">Practice</a></nav></header>
+<main>
+<div class="intro">
+<h1>Where should my eye focus?</h1>
+<p>What did a human notice that an agent missed? Try each task on an earlier screen from Term2 Web or Branchwork. Switch versions to compare, or tap any detail to enlarge it.</p>
+</div>
+<section id="models" class="case">
+<div class="copy">
+<div class="label">01 &nbsp; Term2 Web &nbsp; / &nbsp; Models</div>
+<h2>Read the value before editing it.</h2>
+<p class="try">Which model runs Balanced tasks, and how much effort does it use?</p>
+<p>Seven rows had already become four. The page still repeated the same outlines, labels and recovery links. Making every control a little quieter would have left the eye doing the same search.</p>
+<p>The owner preferred a summary. Follow the dark column of model names, then read across to effort. Open <b>Editing</b> to see where the controls went.</p>
+<p class="note"><b>The cost</b> &nbsp;The second Smart model is now hidden behind “+1 more”. Keep both names visible if comparing the full rotation becomes the main job.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Models view">
+<a href="models-before.png" data-caption="The four helper tiers fill most of the viewport. Each tier repeats Modified, Add model and Reset." data-alt="Term2 settings with outlined chips, reset links and separate effort dropdowns.">Before</a>
+<a href="models-after.png" data-caption="All nine settings fit. Model names line up, providers follow each name and effort sits at the right. Balanced uses gpt-5-mini at Medium." data-alt="Summary rows align bold model names in a column. Balanced shows gpt-5-mini and Medium.">After</a>
+<a href="models-edit.png" data-caption="Smart expands in place. The second model and Reset are back in context. Opening Balanced closes Smart." data-alt="Smart’s inline editor shows both models. Other rows retain their summaries.">Editing</a>
+</div><a class="full" href="models-before.png">Full size ↗</a></div>
+<a class="picture" href="models-before.png"><img width="1152" height="864" src="models-before.png" alt="Term2 settings with outlined chips, reset links and separate effort dropdowns."></a>
+<figcaption aria-live="polite">The four helper tiers fill most of the viewport. Each tier repeats Modified, Add model and Reset.</figcaption>
+</figure>
+</section>
+<section id="merge" class="case">
+<div class="copy">
+<div class="label">02 &nbsp; Branchwork &nbsp; / &nbsp; Merge</div>
+<h2>Give the next safe action the emphasis.</h2>
+<p class="try">You have local edits. Can you merge now? Where would you go next?</p>
+<p>The owner found the first mockups too wordy. The old dialog gave the blocker, prediction and commit details similar weight. Blue drew attention to a disabled Merge button.</p>
+<p>The revision names the destination in the title and makes <b>Review Local Changes</b> the obvious way forward. Merge stays visible. Switch to <b>Ready</b> to see when the full evidence earns its space.</p>
+<p class="note"><b>The cost</b> &nbsp;You lose the detailed preview while blocked. An independent comparison view still matters for someone deciding whether the merge is worth pursuing.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Merge view">
+<a href="merge-before.png" data-caption="Blocked. The way forward is one of several similar buttons beneath a detailed patch." data-alt="A large blocked Merge dialog displays a full patch, several paragraphs and four footer buttons.">Before</a>
+<a href="merge-after.png" data-caption="Still blocked. The target and reason remain visible. Only Review Local Changes has primary emphasis." data-alt="Compact Merge into main dialog with the blocker and blue Review Local Changes action.">After</a>
+<a href="merge-ready.png" data-caption="Same revision, clean working tree. The incoming commits and patch return. Merge now has primary emphasis." data-alt="Ready Merge dialog displays commit details and the active blue Merge button.">Ready</a>
+</div><a class="full" href="merge-before.png">Full size ↗</a></div>
+<a class="picture" href="merge-before.png"><img width="1060" height="660" src="merge-before.png" alt="A large blocked Merge dialog displays a full patch, several paragraphs and four footer buttons."></a>
+<figcaption aria-live="polite">Blocked. The way forward is one of several similar buttons beneath a detailed patch.</figcaption>
+</figure>
+</section>
+<section id="changes" class="case">
+<div class="copy">
+<div class="label">03 &nbsp; Branchwork &nbsp; / &nbsp; Local changes</div>
+<h2>Put the message beside its subject.</h2>
+<p class="try">If you preview filters.js without staging it, which file will Commit include?</p>
+<p>A wide composer sat below the patch. Its position suggested the message belonged to the preview. Moving it below the file list grouped it with the staged files and gave the patch its height back.</p>
+<p>Look again at the header. The checked-out branch moved beside its repository. Related facts became neighbors. In the narrower patch, a single column gives sentences room to wrap.</p>
+<p class="note"><b>The cost</b> &nbsp;The composer is narrower. Try a long message and a filtered list with a hidden staged file before calling this arrangement successful.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Local changes view">
+<a href="changes-before.png" data-caption="The commit message spans the bottom of the diff. Two columns break the word “kilometers” across lines." data-alt="Branchwork shows the commit composer below the side-by-side diff.">Before</a>
+<a href="changes-after.png" data-caption="“Commit 1 staged file to main.” Only docs/trails.md is staged. Previewing filters.js would change the patch, leaving the commit scope intact." data-alt="The composer sits under the file list. Only docs/trails.md is staged. src/filters.js is unstaged.">After</a>
+</div><a class="full" href="changes-before.png">Full size ↗</a></div>
+<a class="picture" href="changes-before.png"><img width="1600" height="900" src="changes-before.png" alt="Branchwork shows the commit composer below the side-by-side diff."></a>
+<figcaption aria-live="polite">The commit message spans the bottom of the diff. Two columns break the word “kilometers” across lines.</figcaption>
+</figure>
+</section>
+<section id="style" class="case">
+<div class="copy">
+<div class="label">04 &nbsp; Term2 Web &nbsp; / &nbsp; Visual direction</div>
+<h2>Choose the parts you want to keep.</h2>
+<p class="try">Compare the link, the approval prompt and the selected chat. Which changes help you read?</p>
+<p>One accent had accumulated 35 variations. Two chips side by side had different corners. The owner compared three directions on the same screen and mixed them.</p>
+<p>Switch from A to B to isolate color. From C to Chosen, watch the cast of the gray sidebar. The final choice kept compact rows, crisp corners and indigo cues on neutral surfaces.</p>
+<p class="note"><b>The boundary</b> &nbsp;The owner decided which differences mattered. The team could then automate the migration. A check for stray colors still cannot tell you whether the right thing stands out.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Term2 design specimen">
+<a href="style-A.png" data-caption="A · Neutral grays, monochrome accent, comfortable spacing and balanced corners. Notice the truncation in the selected chat." data-alt="Comfortable monochrome chat specimen with larger rows and a truncated sidebar title.">A</a>
+<a href="style-B.png" data-caption="B · The same spacing and shapes with teal for links and other cues. The primary action stays dark." data-alt="Same comfortable layout with a teal link and working dot.">B</a>
+<a href="style-C.png" data-caption="C · Cooler grays, indigo accents, compact spacing and crisper corners. More of the patch fits above the prompt." data-alt="Compact chat with cool gray sidebar, indigo link and smaller controls.">C</a>
+<a href="style-Chosen.png" data-caption="Chosen · Neutral grays replace the cool ones. The selected title fits, the action stays dark and color still distinguishes links." data-alt="Chosen Term2 chat specimen with neutral gray sidebar, indigo link and compact controls.">Chosen</a>
+</div><a class="full" href="style-A.png">Full size ↗</a></div>
+<a class="picture" href="style-A.png"><img width="1152" height="720" src="style-A.png" alt="Comfortable monochrome chat specimen with larger rows and a truncated sidebar title."></a>
+<figcaption aria-live="polite">A · Neutral grays, monochrome accent, comfortable spacing and balanced corners. Notice the truncation in the selected chat.</figcaption>
+</figure>
+</section>
+<section id="practice">
+<div class="label">Practice &nbsp; / &nbsp; Human and agent</div>
+<h2>Make the next critique more useful.</h2>
+<div class="grid">
+<div><h3>Give a real decision.</h3><p>“Make this premium” leaves the agent guessing at decoration. “Let me spot the model I’m paying for from across the desk” gives it a visual priority. Ask which competing element it would quiet first.</p></div>
+<div><h3>Show two answers.</h3><p>Use the same data and width. Compare a summary with one open editor against always-visible controls. Say what gets harder in each. Ask the owner to resolve the trade-off only when it affects how they want to work.</p></div>
+<div><h3>Test the next move.</h3><p>Try the keyboard. Change the selection mid-load. Come back after an interruption. A beautifully aligned dropdown that opens the wrong dialog will pass a screenshot review. Save the reason for the choice and test its consequence.</p></div>
+</div>
+</section>
+<section>
+<p class="end">The human contribution was often a sharper question. The agent’s job is to carry that question into the next screen before anyone has to ask again.</p>
+<p>Models and Merge are renders of historical components with synthetic data. Local Changes uses Branchwork’s archived screenshots. The style choices come from Term2’s design specimen. No user performance was measured.</p>
+<p><a href="README.md">Read the history, evidence and limits</a> &nbsp; · &nbsp; <a href="../../template/.agents/skills/ui-craft/SKILL.md">Use the UI skill</a></p>
+</section>
+</main>
+<footer><span>Term2 Web &amp; Branchwork &nbsp; / &nbsp; 2026</span><a href="#top">Back to top ↑</a></footer>
+<script>
+for (const figure of document.querySelectorAll('figure')) {
+  const image = figure.querySelector('img')
+  const caption = figure.querySelector('figcaption')
+  const zoom = figure.querySelector('.full')
+  const picture = figure.querySelector('.picture')
+  const options = figure.querySelector('.options')
+  const dialog = document.createElement('dialog')
+  dialog.setAttribute('aria-label',options.getAttribute('aria-label'))
+  const place = document.createElement('div')
+  place.className = 'placeholder'
+  let opener
+  function toggleZoom(event) {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    event.preventDefault()
+    if (dialog.open) return dialog.close()
+    opener = event.currentTarget
+    // Keep the detail that prompted the zoom in view on small screens.
+    const rect = image.getBoundingClientRect()
+    const point = opener === picture && event.detail > 0
+    const x = point ? (event.clientX - rect.left) / rect.width : 0.5
+    const y = point ? (event.clientY - rect.top) / rect.height : 0.5
+    place.style.height = figure.offsetHeight + 'px'
+    figure.replaceWith(place)
+    document.body.append(dialog)
+    dialog.append(figure)
+    zoom.textContent = 'Close ×'
+    dialog.showModal()
+    zoom.focus()
+    picture.scrollLeft = picture.scrollWidth * x - picture.clientWidth / 2
+    picture.scrollTop = picture.scrollHeight * y - picture.clientHeight / 2
+  }
+  dialog.addEventListener('close', () => {
+    place.replaceWith(figure)
+    dialog.remove()
+    zoom.textContent = 'Full size ↗'
+    opener.focus({preventScroll:true})
+  })
+  if (dialog.showModal) {
+    zoom.addEventListener('click',toggleZoom)
+    picture.addEventListener('click',toggleZoom)
+  }
+  const buttons = []
+  for (const link of options.querySelectorAll('a')) {
+    const button = document.createElement('button')
+    button.type = 'button'
+    button.textContent = link.textContent
+    button.setAttribute('aria-pressed', String(buttons.length === 0))
+    button.addEventListener('click', () => {
+      for (const item of buttons) item.setAttribute('aria-pressed', String(item === button))
+      image.src = link.href
+      image.alt = link.dataset.alt
+      caption.textContent = link.dataset.caption
+      for (const target of figure.querySelectorAll('.picture,.full')) target.href = link.href
+    })
+    buttons.push(button)
+    link.replaceWith(button)
+  }
+  options.addEventListener('keydown', event => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+    event.preventDefault()
+    const step = event.key === 'ArrowRight' ? 1 : -1
+    const next = buttons[(buttons.indexOf(event.target) + step + buttons.length) % buttons.length]
+    next.focus()
+    next.click()
+  })
+}
+</script>
+</body>
+</html>

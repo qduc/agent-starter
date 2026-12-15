@@ -48,7 +48,15 @@ class StarterTest(unittest.TestCase):
         readme = (self.project / "README.md").read_text(encoding="utf-8")
         self.assertTrue(readme.startswith("# Từ {name}\n\nRead {purpose} & $HOME.\n"))
         self.assertEqual((self.project / "CLAUDE.md").read_text().strip(), "@AGENTS.md")
-        self.assertTrue((self.project / ".agents/skills/verify-change/SKILL.md").is_file())
+        instructions = (self.project / "AGENTS.md").read_text(encoding="utf-8")
+        for skill in ("verify-change", "ui-craft"):
+            guide = self.project / ".agents/skills" / skill / "SKILL.md"
+            self.assertTrue(guide.is_file(), guide)
+            self.assertIn(f"name: {skill}\n", guide.read_text(encoding="utf-8"))
+            self.assertIn(guide.relative_to(self.project).as_posix(), instructions)
+        notes = self.project / "docs/ui-judgment.md"
+        self.assertTrue(notes.is_file(), notes)
+        self.assertFalse((self.project / "docs/ui-study").exists())
         for path in self.project.rglob("*.md"):
             for link in re.findall(r"\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
                 target = (path.parent / link).resolve()

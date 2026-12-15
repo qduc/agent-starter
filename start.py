@@ -6,6 +6,7 @@ from pathlib import Path
 TEMPLATE = Path(__file__).resolve().parent / "template"
 # Only ship reviewed files. A local .env or a maintainer's notes must stay local.
 FILES = (
+    ".agents/skills/ui-craft/SKILL.md",
     ".agents/skills/verify-change/SKILL.md",
     ".editorconfig",
     ".gitattributes",
@@ -19,6 +20,7 @@ FILES = (
     "docs/decisions.md",
     "docs/hardening.md",
     "docs/readiness.md",
+    "docs/ui-judgment.md",
     "scripts/compare.sh",
 )
 

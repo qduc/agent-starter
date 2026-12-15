@@ -15,6 +15,14 @@ run independently of all three repositories.
 | Keep checks reproducible | Term2’s `scripts/run-ci-lane.mjs` exposes CI locally. Branchwork’s `Makefile` and `.github/workflows/desktop.yml` cover different scopes. | [CI](../template/.github/workflows/check.yml) calls the same setup and check targets as developers. Document extra platform requirements. |
 | Test the checks | Term2’s `scripts/prove-checks.sh` expects a specific failure. `scripts/gates/rules.mjs` explains remedies. | The [starter tests](../tests/test_start.py) deliberately break an example in a disposable directory and check the reason. |
 
+## How interface decisions evolved
+
+The [illustrated study](ui-study/README.md) follows design corrections across
+both products. The [generated UI skill](../template/.agents/skills/ui-craft/SKILL.md)
+uses the same method. Name the human decision, compare real states, preserve
+the useful parts of each direction and test the consequence. A design system
+can keep controls consistent while the workflow still asks the wrong question.
+
 ## What Legacis changes
 
 In `evidence/results.md`, first-round smaller-model attempts passing every
