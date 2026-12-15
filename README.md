@@ -1,14 +1,14 @@
 # Agent Starter
 
-Create a project where a new coding agent can find the user goal, follow a
-request through the code, run the same checks as CI and explain what it verified.
-Use the hardening guide as real failures emerge. Measure agent performance
-when deciding how much work to delegate.
+Create a project where a coding agent can take a user goal through design,
+implementation and verification. For an app, the first delivery should feel
+finished within the requested scope. The agent owns the design review and
+corrections before handing it over.
 
 | When | Start here |
 | --- | --- |
 | Starting a project | [Generate a repository](#start-a-project) |
-| Designing or reviewing an interface | [Interactive comparisons](docs/ui-study/index.html) · [Design history](docs/ui-study/README.md) · [UI skill](template/.agents/skills/ui-craft/SKILL.md) |
+| Building an interface | [First delivery](#first-ui-delivery) · [UI skill](template/.agents/skills/ui-craft/SKILL.md) · [Design history](docs/ui-study/README.md) |
 | An agent missed a requirement or repeated a mistake | [Prevent the next failure](template/docs/hardening.md) |
 | A refactor must preserve behavior | [Compare two builds](#compare-two-builds) |
 | Deciding whether to reduce review | [Readiness assessment](template/docs/readiness.md) and [paired trial tool](tools/README.md) |
@@ -36,22 +36,41 @@ README. Use a clean source tree so you only copy the intended files.
 
 Open the new folder as the agent's workspace. A first request could be
 
-> Build the first offline capture workflow. A researcher can save a note,
-> restart the app and read it back. Reject a blank note without losing prior
-> entries. Use the simplest local implementation. Follow AGENTS.md, wire
-> the project commands and verify in a clean temporary copy that includes
-> all intended files, including new ones.
+> Build a field notebook I can use on my phone without a network. I need to
+> save an observation while walking, reopen it tomorrow and tell apart two
+> notes from the same place. Reject a blank note without losing earlier work.
 
 Generated projects use Make and a POSIX shell. Choose the application stack
 with the first feature. **Setup, run, build, test and check deliberately fail
 until configured.** The generated README walks through that step. If you use
 GitHub Actions, wire the commands before the first push to avoid a red run.
 
+## First UI delivery
+
+Give the agent the audience, outcome and constraints. Include any references
+or strong preferences you already have. The generated project supplies the
+[design workflow](template/.agents/skills/ui-craft/SKILL.md) by default.
+
+For the notebook above, the agent should decide how a researcher recognizes
+the right note before designing storage or choosing a layout. It should try
+the first capture, a list with similar entries, a failed save and reopening
+with no network. It should inspect the actual phone layout and fix anything
+that gets in the way. Expect a working path, visual evidence and explicit
+gaps at handoff. A sketch or prototype is still appropriate when requested.
+
+Release quality describes the requested work. Publishing, deployment and
+changes to real user data require their own authority.
+
+[Compare first deliveries](docs/ui-study/first-delivery.html) for a film
+planner, a repair log and a quilt editor. See how agents handled overlapping
+screenings and identical book titles, where a simpler starter worked better
+and what the tests missed.
+
 ## What the agent sees
 
 | File | Role |
 | --- | --- |
-| [README.md](template/README.md) | Project name, purpose and instructions for the first working version |
+| [README.md](template/README.md) | Project name, purpose and instructions for the first delivery |
 | [AGENTS.md](template/AGENTS.md) | Scope, ownership, parallel work, verification and handoff. [CLAUDE.md](template/CLAUDE.md) imports it. |
 | [Makefile](template/Makefile) and [workflow](template/.github/workflows/check.yml) | Local command names and the exact sequence CI runs |
 | [Architecture](template/docs/architecture.md) and [decisions](template/docs/decisions.md) | Where behavior lives and why important trade-offs were made |
@@ -65,10 +84,11 @@ explains which conventions carried over and which remain project-specific.
 
 ## Study a design decision
 
-Open [Where should my eye focus?](docs/ui-study/index.html) locally in a
-browser. Compare four decisions from Term2 Web and Branchwork. Try finding
-the active model, resolving a blocked merge and identifying what a commit
-covers. Then compare three visual directions with the owner's final choice.
+Open [The first screens](docs/ui-study/first-screens.html) locally to see
+the earliest Term2 Web and Branchwork interfaces. Then use
+[Where should my eye focus?](docs/ui-study/index.html) to compare four
+later decisions, including three visual directions and the owner's final
+combination.
 
 The [research notes](docs/ui-study/README.md) trace the decisions to the
 original revisions and distinguish owner feedback from interpretation. New

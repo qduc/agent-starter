@@ -66,6 +66,15 @@ class StarterTest(unittest.TestCase):
         self.assertFalse((self.project / "start.py").exists())
         self.assertFalse((self.project / "tools").exists())
 
+    def test_ui_workflow_is_discoverable_before_implementation(self):
+        self.generate(purpose="Arrange an exhibition on a phone.")
+        for name in ("AGENTS.md", "README.md"):
+            with self.subTest(entry=name):
+                guide = (self.project / name).read_text(encoding="utf-8")
+                # The first section is read before any implementation steps.
+                first_section = guide.partition("\n## ")[2].partition("\n## ")[0]
+                self.assertIn("(.agents/skills/ui-craft/SKILL.md)", first_section)
+
     def test_refuses_existing_destination(self):
         self.generate()
         readme = self.project / "README.md"

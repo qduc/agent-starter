@@ -2,11 +2,16 @@
 
 {purpose}
 
-## First working version
+## First delivery
 
 This is a new project. Start with one observable user outcome. Read
 [AGENTS.md](AGENTS.md) and run `make help` for the command list. The starter
 needs Make and a POSIX shell. No application stack has been selected.
+
+For an app, begin with [the UI workflow](.agents/skills/ui-craft/SKILL.md).
+Deliver the requested journey end to end, including visual design, recovery
+and repeat use. Resolve routine design questions yourself. Finish your own
+rendered review and corrections before presenting the result.
 
 1. Choose the smallest suitable toolchain. Record its versions and install steps
    here, commit the appropriate lockfile and provision the same tools in

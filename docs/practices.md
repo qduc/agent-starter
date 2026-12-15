@@ -17,11 +17,19 @@ run independently of all three repositories.
 
 ## How interface decisions evolved
 
-The [illustrated study](ui-study/README.md) follows design corrections across
-both products. The [generated UI skill](../template/.agents/skills/ui-craft/SKILL.md)
-uses the same method. Name the human decision, compare real states, preserve
-the useful parts of each direction and test the consequence. A design system
-can keep controls consistent while the workflow still asks the wrong question.
+The [first screens](ui-study/first-screens.html) reveal decisions that
+belong before implementation. A list of identical conversation titles
+needs better data. A patch squeezed by toolbars needs a different layout.
+Neither problem is solved by a consistent palette.
+
+The generated [agent guide](../template/AGENTS.md) and
+[README](../template/README.md) route UI work to
+[ui-craft](../template/.agents/skills/ui-craft/SKILL.md) before choosing
+components or storage. The agent anticipates the owner's likely questions,
+builds the full requested journey and reviews the running result before
+handoff. [The history](ui-study/README.md) and
+[first deliveries from three new briefs](ui-study/first-delivery.html)
+show where this judgment helps and what still needs checking.
 
 ## What Legacis changes
 

@@ -2,10 +2,13 @@
 
 Start with [README.md](README.md) for the user outcome and local setup.
 Run `make help` for commands. If the project is still empty, follow the
-first working version instructions as part of the first feature.
+first delivery instructions as part of the first feature.
 
 ## Before editing
 
+- For a user interface, use [ui-craft](.agents/skills/ui-craft/SKILL.md)
+  before choosing the layout or data model. Own the design and refinement.
+  Aim for release quality within the requested scope on the first delivery.
 - State what the user should be able to do and what must stay unchanged.
   Check the [architecture map](docs/architecture.md), relevant
   [decisions](docs/decisions.md), callers and tests. Verify current behavior
@@ -20,8 +23,8 @@ first working version instructions as part of the first feature.
   what the change makes obsolete. Prefer the project's existing abstractions.
 - Walk the user's path through success, interruption, failure and recovery.
   Preserve saved data, defaults and preferences unless the change requires
-  migration. For UI work, use [ui-craft](.agents/skills/ui-craft/SKILL.md)
-  and verify keyboard access and where focus returns.
+  migration. For UI work, inspect the actual render, fix visible problems
+  and verify keyboard access and where focus returns before handoff.
 - Use disposable data for writes during verification. Keep secrets, local
   settings and private evidence out of version control. Confirm authority
   before destructive changes, external publication or deployment.

@@ -1,11 +1,48 @@
 # Where should my eye focus?
 
-[Open the interactive study](index.html) in a browser from this checkout.
+[Start with the first screens](first-screens.html),
+[compare the later design decisions](index.html) or
+[see what agents built from new briefs](first-delivery.html) in a browser.
 Focus a version and use the left and right arrows to compare. Tap a detail
 to zoom in on it or use **Full size**. Escape returns to your place.
 The [UI skill](../../template/.agents/skills/ui-craft/SKILL.md)
 and [short case notes](../../template/docs/ui-judgment.md) travel with each
 generated project. These research materials stay in the starter.
+
+## Get the first delivery right
+
+In the early screens, many problems could have been predicted from the job
+the user was trying to do. Answering the following questions changes what
+you build, sometimes as far back as the data model.
+
+| Question to ask before coding | What made it necessary | First-build decision |
+| --- | --- | --- |
+| How will I recognize the right item tomorrow? | Several chats can share a workspace and therefore a name. | Supply a useful distinction in the list response. Try two similar items at the narrowest useful width. |
+| What should I see after success? | Retry commands stayed beside Send after a successful answer. | Design success, failure and recovery together. Give failure a direct route to retry. |
+| What stays true while I explore? | Browsing a branch and switching the checkout have different effects. | Keep the actual checkout beside its repository while the preview changes. |
+| How much of the work can I still see? | The commit composer and two-column layout squeezed a narrow patch. | Place the composer under the staged files. Choose the diff layout from its own width. |
+
+The agent owns this review before the owner tries the result. The owner
+supplies the intended outcome, distinctive preferences and trade-offs that
+depend on their priorities. When those are clear, use them without asking
+for another round of design direction.
+
+### How early the problems appeared
+
+- **Term2 Web.** On September 29 the [imported chat components](https://github.com/qduc/term2/commit/8abf4e14a)
+  entered the [first app shell](https://github.com/qduc/term2/commit/1bde5c55b).
+  [October 27](https://github.com/qduc/term2/commit/3c2f4c2c3) brought search,
+  groups and new branding. [October 28](https://github.com/qduc/term2/commit/7cbb9c1f8)
+  gave the conversation more room. Neither addressed the repeated names.
+  The [November 24 list](https://github.com/qduc/term2/blob/ab4bcd831/web-client/components/term2/Term2SessionList.tsx#L63)
+  could use a saved title before opening a conversation. Where no title
+  exists, the fallback can still repeat.
+- **Branchwork.** The [December 9 prototype](https://github.com/qduc/branchwork/commit/752a65d)
+  already separated preview from checkout. The [first desktop screenshot](https://github.com/qduc/branchwork/commit/1be4ad0)
+  shows how quickly the sidebar filled as capabilities arrived.
+  [Simplification](https://github.com/qduc/branchwork/commit/93728c4) grouped
+  occasional tools. The [next redesign](https://github.com/qduc/branchwork/commit/eca3a00)
+  changed where related facts and actions lived.
 
 ## What the owner contributed
 
@@ -38,24 +75,24 @@ alternatives, exercise awkward states, explain the trade-off and turn the
 chosen direction into shared components and tests. Keep the owner involved
 where two credible directions optimize different human priorities.
 
-## What a useful second pass sounds like
+## What to resolve before the first delivery
 
 Term2's [record of the design sessions](https://github.com/qduc/term2/blob/ae6156a34/.agents/skills/web-ui-design/SKILL.md#L96)
 preserves the owner's preference for seeing options and refining the winner.
-Here is an illustrative response an agent could give to the focus question.
+An agent can do much of that comparison independently. Here is an example
+of what the agent could notice while working.
 
 > I saw the outlines of the dropdowns before I could tell which model was
-> selected. Dimming the controls would still leave you hunting for the
-> value. I recommend lining up the names
-> and opening one editor at a time. The cost is an extra click to see the
-> second Smart model. Do you need to compare the full lists at a glance?
+> selected. Dimming the controls still left me hunting for the value.
+> I lined up the names and opened one editor at a time. Now the second
+> Smart model takes an extra click to see. I'll check whether I can show
+> the extra name on a second line without breaking the column.
 
-Show the alternatives with that recommendation. If the answer is yes, try
-listing the extra names on a second line while keeping the editor closed.
-The preference for clearer hierarchy still holds. A different compromise
-may serve it better.
+Try that with real names and a narrow window. If the brief calls for
+comparing full lists, preserve that ability. Ask the owner only if choosing
+between plausible options still depends on an unknown priority.
 
-## Four visual comparisons
+## Four later comparisons
 
 | Task | Earlier view | Revision | Check the adjacent state |
 | --- | --- | --- | --- |
@@ -201,6 +238,82 @@ first. Keep three observations separate.
 Count the corrections a human still had to supply. Try another task before
 turning a choice into a project convention.
 
+### First delivery trial · December 15, 2026
+
+[See the comparisons](first-delivery.html). We tested whether moving the
+design review into planning would produce more useful first deliveries.
+The earlier starter (`1638295`) already had a UI skill. The revision
+introduced the skill before layout and storage choices, with examples of
+first-use mistakes and a review of the running product before handoff.
+We evaluated those changes together.
+
+Four independent GPT-6.3-astra agents at high effort worked in separate
+generated projects. Each pair received the same brief and tooling, with
+no design direction, owner intervention or resubmission. One fresh AI
+reviewer per app saw anonymized screenshots at 1360 and 390 pixels. We
+separately tested behavior in Chromium. The revision had to preserve both
+ordinary workflows and improve a meaningful decision or prevent a usability
+failure without introducing comparable harm.
+
+| Brief | What both builds did | What changed with the revised guide |
+| --- | --- | --- |
+| Plan an evening from six screenings, avoid overlaps and keep the plan locally | Distinguished repeat showings, allowed adjacent times, prevented conflicts and restored edits after reload | The reviewer narrowly preferred reviewing exactly which picks would be replaced. Retry saved the plan after a blocked write. The earlier design kept the itinerary and reservation disclaimer in sight on desktop. |
+| Keep a private book repair log with duplicate titles on a laptop or phone | Found, edited, completed and reopened the correct copy. Rejected blank entries. Preserved literal text, earlier jobs and a failed save's draft. | The reviewer preferred the optional copy note and seeing both jobs on a phone. The earlier design kept entry immediately available. |
+
+**Decision.** Adopt the revised guide and start design review during
+planning. Both reviewers identified an advantage tied to the task.
+All four projects passed clean setup and checks, keyboard entry and
+the ordinary paths above. None made external runtime requests.
+Approximate elapsed time went from six to nine minutes
+for the festival and stayed near six for the log. Token costs and internal
+retries were not measured. A single pair per brief cannot isolate the
+effect of the instructions from variation between runs or establish human
+preference.
+
+**A miss worth keeping.** The revised log could leave an
+[empty phone dialog](delivery/reopen.png) when a new entry began before
+the previous close event ran. Two normal entries passed. Submitting and
+reopening synchronously exposed the problem. The same probe found an
+example disappearing in this study's zoom viewer. The viewer now ignores
+stale close events. The screenshots show the original submissions.
+
+**Follow-up on the missed transition.** Two more agents each received the
+same original log with a request to get it ready for daily use. One used
+the revised guide. The other had an additional paragraph about starting
+the next action while a previous one finishes. Neither was told about
+the bug. Both fixed it, preserved the ordinary paths and passed the
+independent rapid reopen check. Each took about five minutes. The extra
+instruction was inconclusive, so we kept the shorter workflow. This was
+a separate test of finding a known failure. It does not count as a
+first-delivery success.
+
+### Does requiring two treatments improve a new design?
+
+Three more independent agents built Miter, a quilt editor, under the same
+model and effort settings. We tried the revised guide, a variant requiring
+two private renders of the same screen before extending the design, and an
+older starter from before the UI skill (`75341e3`). We would keep the new
+requirement if it produced a meaningful comparison and a useful design
+choice without losing functionality or making the result harder to use.
+
+All three first deliveries worked on desktop and emulated phones in
+Chromium. The external check turned one of 36 squares, undid it, edited
+another, changed both colors, reloaded and sampled four points per square
+in the downloaded PNG against the visible design. All three warned on
+a blocked save. All clean checks passed. The older build's browser setup
+timed out with the default cache and passed with a writable local copy.
+
+**Decision.** Keep visual comparison available when a choice is unclear.
+The extra requirement produced two genuine options, including different
+spacing and thumbnail arrangements. The agent kept the larger pattern
+previews, which competed with the quilt on desktop. A fresh reviewer,
+unaware of the guides, ranked this version last and the revised guide
+second. The older starter's build alone kept the save status visible
+on a phone. All three took roughly eight minutes to reach a testable
+delivery. This trial tells us little about the general value of comparing
+treatments. It does give us a reason to check what gets lost when a design
+adapts to a smaller screen.
+
 ## Evidence and limits
 
 Reviewed Term2 at `c9162109f` and Branchwork at `c61662a`. Follow the links
@@ -210,6 +323,12 @@ Branchwork's decision record and the owner's earlier Branchwork direction.
 The design interpretation and transfer exercises are ours. A commit records
 a change. It does not establish who noticed the problem or how users performed.
 
+- **First screens** shows the historical Term2 React session shells and CSS
+  at `1bde5c55b`, `3c2f4c2c3` and `7cbb9c1f8`, each at 1366 × 860. A local
+  harness supplied navigation, workspace data and the same synthetic chats.
+  Branchwork's first commit ran on its own disposable Atlas demo, 1600 × 900.
+  The three desktop captures are the original `docs/branchwork-local-changes.png`
+  from `1be4ad0`, `93728c4` and `35d9bb7`.
 - **Models** uses `web-client/components/term2/settings/Term2SettingsPage.tsx`
   and global CSS from `e4cc78043` and `3102c12fd`. Both renders use the same
   synthetic settings and a stubbed settings client, 1152 × 864 in light mode.
@@ -228,4 +347,4 @@ a change. It does not establish who noticed the problem or how users performed.
 - Fresh renders used Chromium 153 on Linux with available dependencies and
   fonts. Expect small differences from the original machines. Screenshots
   document visual structure. Cited source tests were inspected separately.
-  No controlled study of speed, preference or agent effectiveness was run.
+  No human performance or preference was measured.

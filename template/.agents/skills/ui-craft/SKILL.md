@@ -1,76 +1,79 @@
 ---
 name: ui-craft
-description: Design, implement or critique user interfaces. Use for new screens, visual polish, layout, copy, controls, navigation, keyboard behavior and feedback such as “busy”, “generic”, “hard to use” or “feels off”. Skip changes with no user-facing effect.
+description: Use before planning or coding any user interface, including a new app's first feature, a new workflow, visual polish or an interaction change. Also use for design reviews and feedback about usability or appearance.
 ---
 
-# Design around the user's decision
+# Deliver a finished experience on the first handoff
 
-Use the project's design guidance and [decisions](../../../docs/decisions.md)
-first. For a study, deliver observations and recommendations. For an
-implementation, change the product and exercise the result. Scale this to the
-task. A label fix rarely needs a prototype.
+Own the design review. The first version you show for use should be one you
+would release to the intended audience. Respect an explicit request for a
+sketch, prototype or critique. Scale the work to the change. A label fix
+rarely needs a new composition.
 
-## Before drawing
+## Design the result before choosing components
 
-1. Name a person, the moment they arrive, what they need to recognize first,
-   the next action and the cost of a mistake. Predict the first three things
-   their eye should find. State one plausible design this rules out.
-2. Walk the current route with realistic data. Include other ways into the same
-   destination and the return trip. For a new product, start with the real
-   content and one comparable task in a mature reference. Identify the reason
-   a pattern works and where the analogy breaks.
-3. Separate recorded preferences, observed friction and your hypotheses.
-   Translate “too busy” into a specific conflict. Which two elements compete?
-   What useful information is harder to see? Read the closest
-   [case in the field notes](../../../docs/ui-judgment.md) if unsure.
-   If you only have a brief, mark the diagnosis as provisional and say
-   which observation would change your recommendation.
+Read the brief, existing product conventions and [decisions](../../../docs/decisions.md).
+For a new interface, use the [early examples](../../../docs/ui-judgment.md).
+Decide these things yourself before coding. A few lines in your working
+notes suffice.
 
-## Compose and critique the rendered result
+1. **What deserves the screen?** Picture a specific person arriving. Name
+   what they should recognize first, what they can do next and what proves it
+   worked. Imagine them coming back tomorrow. What would they have to find,
+   remember or redo? Specify the information needed to spare them that work.
+2. **What does the finished screen look like?** Compose the actual content
+   at a useful size. Choose one relevant reference and identify the decision
+   it makes effortless. Sketch a distinct alternative if the structure is
+   uncertain. Choose a direction and identify one tempting pattern it rules
+   out. Follow the user's taste where known. Own reversible choices.
+3. **What would make it unfit to ship?** Walk the first visit, real use,
+   interruption and return. Include an awkward example that breaks the happy
+   path. Trace what each action changes, how to tell similar items apart,
+   and what happens when the operation fails. Design the data and recovery
+   alongside the screen.
 
-- Build the composition around something specific to the product. Give a
-  reader a comfortable line length and a distinctive typeface, an operator
-  aligned numbers and steady rows, a photographer a deliberate crop. Replace
-  filler with representative content. Hide the logo. What still tells you
-  which product you are using?
-- At reduced size, see which shapes dominate. At actual size, check type,
-  contrast, line breaks, alignment and rhythm. Put related details closer
-  together than separate groups. Try removing one repeated border, label or
-  action. Keep it if removal hurts recognition, access or safety.
-- Compare the render with your predicted reading order. Name the strongest
-  distraction and why it wins. Fix it and render again. Check that you can
-  still find the quieter action. If you cannot see the result, say which
-  visual judgments remain unverified.
-- For visual direction, hold the task constant while comparing type, density,
-  surface color and edge treatment. Mix the strongest choices. Give recurring
-  roles shared styles once the composition works in real states.
-- Match prominence to the current decision. Show values before editors for
-  scanning. Keep frequent actions direct. Separate quick choices, sustained
-  work and consequential commitments. Check what changes when blocked.
-  Read the labels aloud. Could you predict the result from the shape and
-  words of each control? Does the most visible action have the right scope?
-- Compare two genuinely different arrangements when direction is uncertain.
-  Use the same content and viewport. Change what stays visible, where the
-  action lives or how the work unfolds. Recommend one and name the cost.
-  Implement cheap reversible improvements directly. For a consequential
-  preference only the owner can settle, show the rendered options and ask one
-  question about the trade-off. Preserve what they liked on the next pass.
-  Apply the reason to another state and look for a case where it breaks.
+## Build the intended design from the start
 
-## Prove the interaction
+- Use the product's own material to give it character. A field guide might
+  lead with a specimen at a deliberate scale. A live instrument might use
+  steady rows of aligned readings. If the logo disappeared, what would
+  still belong unmistakably to this product?
+- Set a consistent type hierarchy, spacing rhythm, alignment, surfaces and
+  roles for color. Put related facts together. Use space before adding a
+  container. Give imagery and motion a job. Check where a long name wraps.
+- Give each visible control one predictable job. Keep frequent actions
+  direct, occasional detail available and the next safe step prominent.
+  Keep consequences visible. Retire displaced controls. Drop decoration,
+  placeholder actions, tutorial prose and status readouts that do no work.
+- Build the complete requested path. Include real content or an honest way
+  to start empty. Confirm completion against the actual result. Preserve
+  work when a save fails and give the user a way forward.
 
-- Inspect the running result at normal and constrained widths. Test the
-  actual pane, long content, keyboard focus and a device without hover when
-  relevant. Confirm the expected first read with someone unfamiliar if
-  available. Label your own walkthrough honestly.
-- Activate each changed control. Repeat the task, cancel midway, interrupt it
-  with slow or failed work, and return. Check focus, target, scope, draft,
-  selection and scroll. Verify what actually changed outside the UI. Keep
-  meaningful confirmation where recovery could lose work.
-- Follow [verify-change](../verify-change/SKILL.md). Protect a durable
-  behavior with a focused test and prove it fails on the old mistake.
-  Revisit [the hardening guide](../../../docs/hardening.md) for repeat failures.
-  Automate observable promises. Leave visual quality to rendered comparison.
-- Hand off the user's gain, comparison, trade-off and untested states. When a
-  judgment is confirmed, record its reason, rejected alternative, exception
-  and regression check. Retire outdated guidance and obsolete controls together.
+## Review it yourself before asking the owner
+
+Open the running product from a clean start. For a new screen, capture and
+**look at** the main task and the hardest relevant state at normal and
+constrained sizes. Check the actual pane. Use disposable data. Keep useful
+captures in `.handoff/` or equivalent private storage.
+
+- **Look away and back.** At thumbnail size, does the intended subject win?
+  At actual size inspect type, contrast, edges, wrapping, rhythm and balance.
+  Remove one competing element or try a different grouping. Keep the version
+  that makes the decision clearer without sacrificing access or character.
+- **Use it without your explanation.** Start with no setup or saved state.
+  Then try a crowded or ambiguous case. Activate each changed control, use
+  the keyboard and check touch without hover where applicable. Watch for
+  moving targets, hidden actions, lost context and unexpected focus changes.
+- **Try to disprove the result.** Cancel mid-task. Force a realistic failure
+  or delay. Retry, reopen and repeat the job. Check what changed outside the
+  UI, what stayed put and whether the screen tells the truth about both.
+
+Fix problems you discover in this delivery. Render again and repeat the
+affected checks. Protect observable behavior with [verify-change](../verify-change/SKILL.md).
+If a consequential preference remains unresolved, show comparable options
+with the same data and recommend one. Ask only about the unresolved choice.
+
+Hand over the working path, visual evidence, tested behavior and material
+limitations. Name any unverified states. A passing build alone cannot
+establish visual quality. Record lasting decisions, reasons and exceptions
+where the next change will find them.

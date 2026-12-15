@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The first screens · Term2 Web and Branchwork</title>
+<link rel="stylesheet" href="study.css">
+</head>
+<body id="top">
+<header><strong>Agent Starter &nbsp;/&nbsp; Design notes</strong>
+<nav aria-label="Early screens"><a href="#start">Start</a><a href="#chat">Chat</a><a href="#prototype">Prototype</a><a href="#desktop">Desktop</a></nav></header>
+<main>
+<div class="intro">
+<h1>The first screens</h1>
+<p>Which mistakes could an agent catch before the first delivery? Look at Term2 Web and Branchwork from their earliest commits. Switch versions to compare or tap a detail to enlarge it.</p>
+</div>
+<section id="start" class="case">
+<div class="copy">
+<div class="label">01 · Term2 Web / First visit</div>
+<h2>Which chat was about distance?</h2>
+<p class="try">Find a conversation in the Atlas workspace before opening it.</p>
+<p>In September, four rows share the title “atlas session.” Event counts and creation times fill the space where a clue about the conversation would help. October adds search, then a much quieter sidebar. The titles still repeat. A November 24 change let the list use saved chat titles.</p>
+<p class="note"><b>Before building</b> &nbsp;Try two similar records. Decide what someone remembers about the right one. Put that information in the list data.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Which chat was about distance?">
+<a href="term2-1bde5c55b-start.png" data-alt="Two ChatForge headings, four Atlas sessions with identical titles and a disabled composer." data-caption="1bde5c55b · The first app shell still carries the ChatForge name. The two headers both say Agent.">Sep 29</a>
+<a href="term2-3c2f4c2c3-start.png" data-alt="Teal new chat control and time groups around the same workspace labels." data-caption="3c2f4c2c3 · Term2 branding, teal accent, search and date groups. Look at the titles within Today.">Oct 27</a>
+<a href="term2-7cbb9c1f8-start.png" data-alt="Single-line session rows and compact workspace picker. Four Atlas titles still match." data-caption="7cbb9c1f8 · Short timestamps make for more compact rows. They still tell you when each chat happened.">Oct 28</a>
+</div><a class="full" href="term2-1bde5c55b-start.png">Full size ↗</a></div>
+<a class="picture" href="term2-1bde5c55b-start.png"><img width="1366" height="860" src="term2-1bde5c55b-start.png" alt="Two ChatForge headings, four Atlas sessions with identical titles and a disabled composer."></a>
+<figcaption aria-live="polite">1bde5c55b · The first app shell still carries the ChatForge name. The two headers both say Agent.</figcaption>
+</figure>
+</section>
+<section id="chat" class="case">
+<div class="copy">
+<div class="label">02 · Term2 Web / In conversation</div>
+<h2>What deserves a place beside Send?</h2>
+<p class="try">The last response succeeded. Count the actions for handling failure.</p>
+<p>The first two versions keep both retry actions beside the composer. On October 28 the session commands moved behind a menu, and the permanent connection strip disappeared. The active chat now shares its name with the header.</p>
+<p class="note"><b>Before building</b> &nbsp;Draw a successful turn and a failed turn. Keep a direct way to retry where the failure happened. Check that a first-time user can still find it.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="What deserves a place beside Send?">
+<a href="term2-1bde5c55b-chat.png" data-alt="The first chat shows a Connected strip and three persistent command buttons." data-caption="1bde5c55b · Compact context, Retry last tool and Retry failed turn are visible after an ordinary reply.">Sep 29</a>
+<a href="term2-3c2f4c2c3-chat.png" data-alt="Teal send button and three command buttons above the composer." data-caption="3c2f4c2c3 · The message styling and composer changed. The same three commands are still visible.">Oct 27</a>
+<a href="term2-7cbb9c1f8-chat.png" data-alt="A single breadcrumb replaces the repeated headings. A menu replaces the row of commands." data-caption="7cbb9c1f8 · The ellipsis at the left of the composer now holds session commands.">Oct 28</a>
+</div><a class="full" href="term2-1bde5c55b-chat.png">Full size ↗</a></div>
+<a class="picture" href="term2-1bde5c55b-chat.png"><img width="1366" height="860" src="term2-1bde5c55b-chat.png" alt="The first chat shows a Connected strip and three persistent command buttons."></a>
+<figcaption aria-live="polite">1bde5c55b · Compact context, Retry last tool and Retry failed turn are visible after an ordinary reply.</figcaption>
+</figure>
+</section>
+<section id="prototype" class="case">
+<div class="copy">
+<div class="label">03 · Branchwork / December 9</div>
+<h2>Where am I working?</h2>
+<p class="try">Find the current repository and the checked-out branch.</p>
+<p>The repository sits by the logo. The branch is at the opposite corner. History always shows author, path, two dates and merge filters. Local Changes puts its commit message below the patch.</p>
+<p class="note"><b>Before building</b> &nbsp;Identify what stays true while the preview changes. Show it beside the thing it describes. Preserve the prototype’s useful distinction between browsing branches and switching checkout.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Where am I working?">
+<a href="branchwork-752a65d-history.png" data-alt="A violet commit graph with filters, a branch tree and an inspector. The top bar shows atlas and main at opposite ends." data-caption="752a65d · First commit. The Atlas demo opens with 16 commits. Look at both ends of the top bar.">History</a>
+<a href="branchwork-752a65d-changes.png" data-alt="Two-column diff and an empty commit composer spanning its bottom edge." data-caption="752a65d · Same build. Two unstaged files, with docs/trails.md open.">Local changes</a>
+</div><a class="full" href="branchwork-752a65d-history.png">Full size ↗</a></div>
+<a class="picture" href="branchwork-752a65d-history.png"><img width="1600" height="900" src="branchwork-752a65d-history.png" alt="A violet commit graph with filters, a branch tree and an inspector. The top bar shows atlas and main at opposite ends."></a>
+<figcaption aria-live="polite">752a65d · First commit. The Atlas demo opens with 16 commits. Look at both ends of the top bar.</figcaption>
+</figure>
+</section>
+<section id="desktop" class="case">
+<div class="copy">
+<div class="label">04 · Branchwork / December 10</div>
+<h2>Three things look selected.</h2>
+<p class="try">In the first screenshot, find the active view, repo and staged file.</p>
+<p>The purple treatment marks all three. The first simplification collapses less relevant commands and groups. The later redesign places the branch beside its repository, moves the commit message below the files and gives the narrow patch one column.</p>
+<p class="note"><b>Before building</b> &nbsp;Arrange the facts needed for the decision first. Put the action beside what it affects. Try the narrowest realistic reading pane before choosing two columns.</p>
+</div>
+<figure>
+<div class="bar"><div class="options" role="group" aria-label="Three things look selected.">
+<a href="branchwork-1be4ad0-desktop.png" data-alt="Purple desktop release candidate with a crowded sidebar and split diff." data-caption="1be4ad0 · Local changes, atlas-one and trails.md all carry lavender selection fills.">Early desktop</a>
+<a href="branchwork-93728c4-desktop.png" data-alt="Blue layout with collapsed navigation groups and commit message below the split diff." data-caption="93728c4 · The sidebar shrinks to a few groups. The diff still breaks the word “kilometers.”">Simplified</a>
+<a href="branchwork-35d9bb7-desktop.png" data-alt="The checked-out branch is near the repository, the composer under the files, and the patch in a single column." data-caption="35d9bb7 · The current branch, file list and composer have moved. Read the first line of the unified diff.">Polished</a>
+</div><a class="full" href="branchwork-1be4ad0-desktop.png">Full size ↗</a></div>
+<a class="picture" href="branchwork-1be4ad0-desktop.png"><img width="1260" height="650" src="branchwork-1be4ad0-desktop.png" alt="Purple desktop release candidate with a crowded sidebar and split diff."></a>
+<figcaption aria-live="polite">1be4ad0 · Local changes, atlas-one and trails.md all carry lavender selection fills.</figcaption>
+</figure>
+</section>
+<section>
+<h2>Where these came from</h2>
+<p>Term2 Web uses the historical React session shell and CSS with the same synthetic conversations at 1366 × 860. The initial components came from ChatForge in <code>8abf4e14a</code>. A local harness supplied routing and data. Available dependencies and fonts may differ from the original machines.</p>
+<p>Branchwork’s first commit ran on its own disposable Atlas demo. The three desktop images are the original <code>docs/branchwork-local-changes.png</code> from the indicated commits. The first two are 1260 × 650, the last is 1280 × 720. The comparisons describe design decisions. No user performance was measured.</p>
+<p><a href="index.html">Continue to the later design decisions →</a> &nbsp; · &nbsp; <a href="../../template/.agents/skills/ui-craft/SKILL.md">Use the first delivery workflow</a></p>
+</section>
+</main>
+<footer><span>September – December 2026</span><a href="#top">Back to top ↑</a></footer>
+<script src="compare.js"></script>
+</body>
+</html>
