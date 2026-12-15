@@ -242,7 +242,7 @@ turning a choice into a project convention.
 
 [See the comparisons](first-delivery.html). We tested whether moving the
 design review into planning would produce more useful first deliveries.
-The earlier starter (`1638295`) already had a UI skill. The revision
+The earlier starter (`7997edb`) already had a UI skill. The revision
 introduced the skill before layout and storage choices, with examples of
 first-use mistakes and a review of the running product before handoff.
 We evaluated those changes together.
@@ -292,7 +292,7 @@ first-delivery success.
 Three more independent agents built Miter, a quilt editor, under the same
 model and effort settings. We tried the revised guide, a variant requiring
 two private renders of the same screen before extending the design, and an
-older starter from before the UI skill (`75341e3`). We would keep the new
+older starter from before the UI skill (`87b82b0`). We would keep the new
 requirement if it produced a meaningful comparison and a useful design
 choice without losing functionality or making the result harder to use.
 

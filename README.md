@@ -1,9 +1,24 @@
 # Agent Starter
 
-Create a project where a coding agent can take a user goal through design,
-implementation and verification. For an app, the first delivery should feel
-finished within the requested scope. The agent owns the design review and
-corrections before handing it over.
+Give a coding agent the outcome you want. Agent Starter gives it a workflow
+for making design decisions, building the feature and catching problems
+before you try it. Bring your own language, framework and coding agent.
+
+**[Start a project](#start-a-project)** ·
+[Compare seven first deliveries](https://qduc.github.io/agent-starter/first-delivery.html) ·
+[Explore the design history](https://qduc.github.io/agent-starter/)
+
+Suppose you want to switch screenings at a film festival. Which films
+will you have to give up? Two agents built the same planner independently.
+Both identified conflicts. One let you review and replace both films in a single step.
+
+| Earlier guide | Revised guide |
+| --- | --- |
+| <img width="210" src="docs/ui-study/delivery/conflict-earlier.png" alt="Inline conflicts with individual Remove buttons"> | <img width="210" src="docs/ui-study/delivery/conflict-revised.png" alt="Confirmation listing the two films with a Replace both action"> |
+
+The revised guide asks the agent to anticipate that decision before
+choosing a layout or data model. [Read the trial and its limits](docs/ui-study/README.md#first-delivery-trial--december-15-2026),
+including where the simpler starter worked better.
 
 | When | Start here |
 | --- | --- |
@@ -15,9 +30,11 @@ corrections before handing it over.
 
 ## Start a project
 
-From this repository, with Python 3.9+ and an existing parent directory, run
+With Python 3.9+, Git, Make and a POSIX shell, run
 
 ```sh
+git clone https://github.com/qduc/agent-starter.git
+cd agent-starter
 python3 start.py ../field-notes --name "Field Notes" \
   --purpose "Help field researchers capture observations offline."
 cd ../field-notes
@@ -61,10 +78,8 @@ gaps at handoff. A sketch or prototype is still appropriate when requested.
 Release quality describes the requested work. Publishing, deployment and
 changes to real user data require their own authority.
 
-[Compare first deliveries](docs/ui-study/first-delivery.html) for a film
-planner, a repair log and a quilt editor. See how agents handled overlapping
-screenings and identical book titles, where a simpler starter worked better
-and what the tests missed.
+For offline comparisons, open [first-delivery.html](docs/ui-study/first-delivery.html)
+in a browser from your clone.
 
 ## What the agent sees
 
@@ -151,3 +166,16 @@ Edit the `FILES` list in [start.py](start.py) when adding exported files
 to [template/](template/). Only the project README uses Python format fields.
 Double literal braces there. The root workflow tests the generator. The
 workflow under `template/` belongs to generated projects.
+
+## License and credits
+
+The generator, guides and template are available under the [MIT License](LICENSE).
+The generator leaves the license for your own application up to you. When
+redistributing copies or substantial portions of Agent Starter, including
+template material, keep the copyright and permission notice with them.
+
+The [design study](docs/ui-study/README.md) credits the original
+[Term2](https://github.com/qduc/term2) and
+[Branchwork](https://github.com/qduc/branchwork) interfaces. Screenshots
+illustrate the research and stay out of generated projects. The license
+above does not cover third-party artwork, product marks or source repositories.
