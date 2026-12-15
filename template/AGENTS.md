@@ -1,0 +1,42 @@
+# Working in this repository
+
+Start with [README.md](README.md) for the user outcome and local setup.
+Run `make help` for commands. If the project is still empty, follow the
+first working version instructions as part of the first feature.
+
+## Before editing
+
+- State what the user should be able to do and what must stay unchanged.
+  Check the [architecture map](docs/architecture.md), relevant
+  [decisions](docs/decisions.md), callers and tests. Verify current behavior
+  in the implementation. Flag conflicts between observed and intended behavior.
+- Inspect Git status and existing edits. Preserve unrelated work. Resolve
+  reversible details independently. Escalate consequential choices with a
+  recommendation and the trade-off.
+
+## Implement
+
+- Fix the cause at the boundary that owns it. Keep adjacent cleanup scoped to
+  what the change makes obsolete. Prefer the project's existing abstractions.
+- Walk the user's path through success, interruption, failure and recovery.
+  Preserve saved data, defaults and preferences unless the change requires
+  migration. For UI work, verify keyboard access and where focus returns.
+- Use disposable data for writes during verification. Keep secrets, local
+  settings and private evidence out of version control. Confirm authority
+  before destructive changes, external publication or deployment.
+- Split parallel work only across independent boundaries. Agree on ownership,
+  base revision and integration order. Give each writer a separate checkout,
+  dependencies and outputs. Never switch or stash another worker's checkout.
+  One integrator reviews the combined diff and reruns the checks.
+
+## Verify and hand off
+
+- Follow [verify-change](.agents/skills/verify-change/SKILL.md) for behavior
+  changes. Run focused checks while iterating, then `make check`. Diagnose
+  failures before modifying a guard. Keep assertions that protect intended
+  behavior. If a guarantee changes, update its rationale and test together.
+- Keep entry points, public contracts and user instructions current. Record
+  durable trade-offs and useful failure lessons near the affected area. Keep
+  temporary evidence in ignored `.handoff/` and skip routine success logs.
+- Review staged, unstaged and new files. Report the outcome, evidence and
+  gaps, including any compromise, its risk and when it can be removed.

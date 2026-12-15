@@ -1,0 +1,33 @@
+---
+name: verify-change
+description: Plan and run verification for a behavior change or regression fix, including independent review of high-risk changes. Use before claiming a feature works.
+---
+
+# Verify a change
+
+1. Write down the observable result and one thing that must stay unchanged.
+   Pick the cheapest check that would fail if each claim were wrong.
+   For a fix, reproduce the symptom before editing when feasible.
+2. Use fresh fixtures and temporary settings. Isolate files, ports and caches.
+   Wait for a readiness signal with a timeout. Clean up processes and fixtures
+   on failure too. Avoid real user data, paid services and production writes.
+3. Exercise the changed boundary. Confirm test discovery and inspect the
+   actual output. Add durable coverage for important guarantees.
+
+| Change | Useful evidence | Common blind spot |
+| --- | --- | --- |
+| Command or API | Run the built entry point with valid and rejected input. Check output, status and side effects. | Source-only tests miss packaging errors. |
+| UI | Drive the running interface through the action, cancellation and retry. Check focus and saved state. | Browser checks miss native integration. |
+| Persistence | Load an older fixture, interrupt a write, reopen and compare data. | A successful save can still lose prior state. |
+| Verification rule | Break the protected behavior in a disposable copy and check the diagnostic. Restore and rerun. | An unrelated failure can look like detection. |
+
+4. Run `make check` after the last relevant edit. For failures, capture the
+   smallest reproducer. Compare the same command and environment on the base
+   before calling a failure pre-existing. Record flaky results honestly.
+5. For irreversible, high-impact or cross-cutting changes, seek an independent
+   check from the acceptance criteria when available. Give the reviewer the
+   revision, constraints and fixture, leaving them free to choose the probe.
+   Report missing independent coverage.
+6. Hand off the revision or dirty state, commands, observed results, skipped
+   boundaries and remaining risk. If work pauses, leave the next concrete
+   action and reproduction steps in `.handoff/` for local continuation.

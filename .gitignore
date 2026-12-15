@@ -1,0 +1,9 @@
+.env
+.env.*
+!.env.example
+.handoff/
+.worktrees/
+__pycache__/
+.venv/
+
+/examples/python-cli/dist/
