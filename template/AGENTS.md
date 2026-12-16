@@ -1,5 +1,8 @@
 # Working in this repository
 
+**Design the system so that reality can correct the agent.**
+Everything below is an application of this principle.
+
 Start with [README.md](README.md) for the user outcome and local setup.
 Run `make help` for commands. If the project is still empty, follow the
 first delivery instructions as part of the first feature.
