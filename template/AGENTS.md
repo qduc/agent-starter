@@ -1,7 +1,8 @@
 # Working in this repository
 
 **Design the system so that reality can correct the agent.**
-Everything below is an application of this principle.
+Put repeatable safeguards in the usual workflow so they run even when the
+agent forgets.
 
 Start with [README.md](README.md) for the user outcome and local setup.
 Run `make help`. Reuse commands, tests and skills when their assumptions
@@ -41,8 +42,11 @@ as part of the first feature.
 
 - Follow [verify-change](.agents/skills/verify-change/SKILL.md) for behavior
   changes. Run focused checks while iterating, then `make check`. Diagnose
-  failures before modifying a guard. Keep assertions that protect intended
-  behavior. If a guarantee changes, update its rationale and test together.
+  failures before modifying a guard. Never weaken or omit a valid check
+  just to pass. If a guarantee changes, update its rationale and test together.
+- If a confirmed defect is outside scope, report it and preserve the smallest
+  safe reproducer in a test or documented steps with expected and actual
+  results. Reuse existing coverage when it already demonstrates the failure.
 - After a serious miss or repeated correction, [prevent a repeat](docs/hardening.md).
   Prove the change catches the mistake and accepts a valid alternative.
   [Assess readiness](docs/readiness.md) before reducing review.

@@ -25,7 +25,7 @@ including where the simpler starter worked better.
 | Starting a project | [Generate a repository](#start-a-project) |
 | Building an interface | [First delivery](#first-ui-delivery) · [UI skill](template/.agents/skills/ui-craft/SKILL.md) · [Design history](docs/ui-study/README.md) |
 | An agent missed a requirement or repeated a mistake | [Prevent the next failure](template/docs/hardening.md) |
-| A refactor must preserve behavior | [Compare two builds](#compare-two-builds) |
+| A refactor must preserve behavior | [Compare two builds](#compare-two-builds) · [Keep a probe running](template/docs/hardening.md#keep-a-probe-running) |
 | Deciding whether to reduce review | [Readiness assessment](template/docs/readiness.md) and [paired trial tool](tools/README.md) |
 
 ## Start a project
@@ -136,6 +136,13 @@ This test builds two disposable copies. One mishandles nonbreaking spaces.
 The [independent probe](examples/python-cli/probe) reports two words in the
 original and one in the modified copy. The test passes only if the comparison
 fails with that specific difference. The example stays outside new projects.
+
+For a workflow worth checking on every change, keep a small executable
+`checks/NAME.probe` beside its reviewed `checks/NAME.expected` results.
+Generated projects run them through `make check`. If a pull request changes
+an established result along with files outside `checks/`, CI also checks
+the previous behavior on the base revision. No label or extra command is
+needed. [See when to use replay](template/docs/hardening.md#keep-a-probe-running).
 
 ## Measure agent performance
 

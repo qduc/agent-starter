@@ -33,7 +33,7 @@ rendered review and corrections before presenting the result.
 
 ## Maintaining behavior
 
-Use the [hardening guide](docs/hardening.md) for recurring failures and
-`make compare` for behavior-preserving changes. Use the
+Use `make compare` for behavior-preserving changes. For a recurring failure,
+keep a [reviewed example](docs/hardening.md) in `make check`. Use the
 [readiness assessment](docs/readiness.md) when deciding which workflows
 agents can handle independently.

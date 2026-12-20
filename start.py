@@ -22,6 +22,7 @@ FILES = (
     "docs/readiness.md",
     "docs/ui-judgment.md",
     "scripts/compare.sh",
+    "scripts/replay.sh",
 )
 
 

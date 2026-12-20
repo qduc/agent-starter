@@ -13,5 +13,11 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          # The PR merge commit has the accepted base as a parent.
+          fetch-depth: ${{ github.event_name == 'pull_request' && 2 || 1 }}
       - run: make setup
-      - run: make check
+      # Run probes independently even if the project replaces its Makefile.
+      - run: REPLAY_SEPARATELY=1 make check
+      - run: sh scripts/replay.sh
+        env:
+          REPLAY_BASE: ${{ github.event.pull_request.base.sha }}

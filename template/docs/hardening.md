@@ -64,6 +64,35 @@ done
 - For an intentional change, test the new expectation directly and compare
   unaffected cases. Keep the original corpus. Review any exclusions explicitly.
 
+## Keep a probe running
+
+Prefer an existing regression test when it covers the mistake. For a cheap,
+stable workflow that needs repeated comparison, save the executable above as
+`checks/amount.probe`. Commit its reviewed results as `checks/amount.expected`.
+Use one unique case ID followed by whitespace and a value per line. For
+example, the last line might be `1000 -> 1,000.00`. Use synthetic inputs.
+Check the results against the contract before accepting them.
+
+- `make check` runs every pair after build and test. A mismatch shows the diff.
+  Check the intended outcome before changing a result. Never refresh results
+  blindly. Add cases to the same pair as you discover them.
+- On GitHub pull requests, `REPLAY_BASE` supplies the base commit. If a known
+  result changes in a PR that also edits files outside `checks/`, the runner
+  runs `make setup` and `make check` once in a temporary Git worktree at
+  the base revision. The current probe must reproduce the previous values
+  there. An execution error fails the check. New cases have no previous
+  result to prove.
+- Give new inputs new IDs. Keep probes compatible with both builds. Put shared
+  helpers in `checks/`. For changes that also touch other paths, the original
+  probes check that edited inputs and helpers still agree on the new build.
+  Retire cases in a separate change confined to `checks/`.
+
+GitHub Actions runs the probes separately so changing the Makefile cannot
+silently drop them from CI. Keep the local check wired too. The runner uses
+standard shell tools including `awk`. Run trusted code in a disposable
+environment. Review probe edits and require CI before merging if enforcement
+matters. Only represented inputs are protected.
+
 ## Close the loop
 
 Run a known-good example and a plausible wrong one. Require the expected

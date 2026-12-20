@@ -20,13 +20,14 @@ class StarterTest(unittest.TestCase):
         self.base = Path(scratch.name)
         self.project = self.base / "two words"
 
-    def command(self, *args, cwd=None, fails=False):
+    def command(self, *args, cwd=None, fails=False, settings=None):
         # Git in a hook can otherwise target the caller's repository and index.
         env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
         env.update(GIT_CONFIG_GLOBAL=os.devnull, GIT_CONFIG_NOSYSTEM="1")
         for key in ("MAKEFLAGS", "MFLAGS", "MAKELEVEL", "GNUMAKEFLAGS",
-                    "BASE", "CANDIDATE", "PROBE"):
+                    "BASE", "CANDIDATE", "PROBE", "REPLAY_BASE", "REPLAY_SEPARATELY"):
             env.pop(key, None)
+        env.update(settings or {})
         result = subprocess.run(
             args, cwd=cwd or self.base, env=env, text=True,
             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30,
@@ -222,3 +223,136 @@ class StarterTest(unittest.TestCase):
         artifact.write_text("print(2, end='\\r\\n')\n")
         output = self.command(*compare, cwd=self.project, fails=True)
         self.assertIn(r'+["", "2\r\n"', output)
+
+    def wire_checks(self):
+        self.generate()
+        makefile = self.project / "Makefile"
+        rules = makefile.read_text()
+        makefile.write_text(
+            rules[:rules.index("# Replace")]
+            + "setup:\n\t@mkdir -p .handoff\n"
+              "build:\n\t@cp price .handoff/price\n"
+              "test:\n\t@test -s .handoff/price\n\n"
+            + rules[rules.index("# Keep"):]
+        )
+        self.price = self.project / "price"
+        self.price.write_text("standard 10\nchild 5\n")
+        self.make("setup")
+        self.make("check")  # No Git or probe needed to get started.
+        directory = self.project / "checks"
+        directory.mkdir()
+        self.probe = directory / "tickets.probe"
+        self.probe.write_text('#!/bin/sh\ncat "$1/.handoff/price"\n')
+        self.probe.chmod(0o755)
+        self.expected = directory / "tickets.expected"
+        self.expected.write_text(self.price.read_text())
+
+    def accept_checks(self):
+        self.command("git", "init", "-q", cwd=self.project)
+        self.command("git", "add", ".", cwd=self.project)
+        self.command("git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+                     "commit", "-qm", "Accepted prices", cwd=self.project)
+
+    def pr_check(self, fails=False, base="HEAD"):
+        scratch = self.base / "scratch directory"
+        scratch.mkdir(exist_ok=True)
+        workflow = (self.project / ".github/workflows/check.yml").read_text()
+        self.assertIn("REPLAY_BASE: ${{ github.event.pull_request.base.sha }}", workflow)
+        steps = re.findall(r"^      - run: (.+)$", workflow, re.MULTILINE)
+        result = self.command(
+            "sh", "-ec", "\n".join(steps), cwd=self.project, fails=fails,
+            settings={"REPLAY_BASE": base, "TMPDIR": str(scratch)},
+        )
+        self.assertEqual(list(scratch.iterdir()), [])
+        trees = self.command("git", "worktree", "list", "--porcelain", cwd=self.project)
+        self.assertEqual(trees.count("worktree "), 1, trees)
+        return result
+
+    def test_check_discovers_examples_and_exposes_a_missed_change(self):
+        self.wire_checks()
+        self.make("check")
+        self.price.write_text("standard 10\nchild 4\n")
+        self.make("test")
+        output = self.make("check", fails=True)
+        self.assertIn("-child 5", output)
+        self.assertIn("+child 4", output)
+        self.assertIn("child 5", self.expected.read_text())
+
+    def test_check_rejects_invalid_or_orphaned_cases(self):
+        self.wire_checks()
+        for text in ("blank\n", "same 1\nsame 2\n"):
+            with self.subTest(text=text):
+                self.price.write_text(text)
+                self.expected.write_text(text)
+                self.assertIn("Invalid or duplicate case", self.make("check", fails=True))
+        self.probe.chmod(0o644)
+        self.assertIn("executable probe", self.make("check", fails=True))
+        self.expected.unlink()
+        self.assertIn("tickets.expected", self.make("check", fails=True))
+        self.expected.symlink_to(self.price)
+        self.assertIn("regular file", self.make("check", fails=True))
+        self.probe.unlink()
+        self.expected.unlink()
+        self.expected.write_text("only 1\n")
+        self.assertIn("tickets.probe", self.make("check", fails=True))
+        self.expected.unlink()
+        self.expected.parent.rmdir()
+        self.expected.parent.symlink_to("missing")
+        self.assertIn("readable checks directory", self.make("check", fails=True))
+
+    def test_pr_replays_changed_prices_once_and_allows_more_cases(self):
+        self.wire_checks()
+        self.accept_checks()
+        (self.project / "README.md").write_text("Prices include tax.\n")
+        self.assertNotIn("Replay ", self.pr_check())
+        self.probe.write_text(self.probe.read_text() + 'echo "infant 0"\n')
+        self.expected.write_text(self.expected.read_text() + "infant 0\n")
+        self.assertNotIn("Replay ", self.pr_check())
+        self.price.write_text("standard 10\nchild 4\n")
+        self.expected.write_text(self.price.read_text() + "infant 0\n")
+        result = self.pr_check()
+        self.assertEqual(result.count("Check checks/tickets.expected"), 1, result)
+        self.assertIn("Replay checks/tickets.probe", result)
+        self.assertIn("base unavailable", self.pr_check(fails=True, base="missing"))
+
+    def test_pr_rejects_deleted_cases_and_false_evidence(self):
+        self.wire_checks()
+        self.accept_checks()
+        self.price.write_text("standard 10\nchild 4\n")
+        self.probe.write_text('#!/bin/sh\necho "standard 10"\n')
+        self.expected.write_text("standard 10\n")
+        self.assertIn("Missing case: child", self.pr_check(fails=True))
+        self.expected.write_text(self.price.read_text())
+        self.probe.write_text('#!/bin/sh\necho "standard 10"\necho "child 4"\n')
+        self.assertIn("Could not reproduce", self.pr_check(fails=True))
+        self.probe.write_text('#!/bin/sh\ngrep -q "child 4" "$1/price" || exit 3\n'
+                              'cat "$1/price"\n')
+        failure = self.pr_check(fails=True)
+        self.assertIn("baseline probe failed", failure)
+        self.assertIn("Give new inputs new case IDs", failure)
+        self.probe.unlink()
+        self.expected.unlink()
+        self.assertIn("Retire checks separately", self.pr_check(fails=True))
+        self.price.write_text("standard 10\nchild 5\n")
+        self.pr_check()
+
+    def test_ci_checks_examples_even_if_the_project_replaces_its_makefile(self):
+        self.wire_checks()
+        self.accept_checks()
+        (self.project / "Makefile").write_text(
+            "setup:\n\t@mkdir -p .handoff\ncheck:\n\t@cp price .handoff/price\n"
+        )
+        self.price.write_text("standard 10\nchild 4\n")
+        self.make("check")
+        self.assertIn("+child 4", self.pr_check(fails=True))
+
+    def test_pr_rechecks_inputs_when_only_a_shared_helper_was_weakened(self):
+        self.wire_checks()
+        helper = self.probe.parent / "read-price"
+        helper.write_text(self.probe.read_text())
+        self.probe.write_text('#!/bin/sh\nsh "$(dirname "$0")/read-price" "$1"\n')
+        self.accept_checks()
+        self.price.write_text("standard 10\nchild 4\n")
+        helper.write_text('echo "standard 10"\necho "child 5"\n')
+        self.make("check")
+        self.assertIn("Original probe disagrees", self.pr_check(fails=True))

@@ -18,6 +18,7 @@ setup run build test:
 check:
 	$(MAKE) build
 	$(MAKE) test
+	@if [ "$$REPLAY_SEPARATELY" != 1 ]; then sh scripts/replay.sh; fi
 
 # Optional. Run from a trusted checkout with two independently built trees.
 compare:
