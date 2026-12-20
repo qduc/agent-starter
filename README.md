@@ -23,6 +23,7 @@ including where the simpler starter worked better.
 | When | Start here |
 | --- | --- |
 | Starting a project | [Generate a repository](#start-a-project) |
+| Adopting an existing repository | [Adoption guide](docs/adopt.md) |
 | Building an interface | [First delivery](#first-ui-delivery) · [UI skill](template/.agents/skills/ui-craft/SKILL.md) · [Design history](docs/ui-study/README.md) |
 | An agent missed a requirement or repeated a mistake | [Prevent the next failure](template/docs/hardening.md) |
 | A refactor must preserve behavior | [Compare two builds](#compare-two-builds) · [Keep a probe running](template/docs/hardening.md#keep-a-probe-running) |
@@ -61,6 +62,16 @@ Generated projects use Make and a POSIX shell. Choose the application stack
 with the first feature. **Setup, run, build, test and check deliberately fail
 until configured.** The generated README walks through that step. If you use
 GitHub Actions, wire the commands before the first push to avoid a red run.
+
+## Adopt in an existing repository
+
+`start.py` refuses an existing path. To bring the workflow into a repository
+you already have, open that repository and give your coding agent:
+
+> Adopt Agent Starter in this repository. Clone https://github.com/qduc/agent-starter into a temporary directory outside this checkout and follow its docs/adopt.md. Use start.py FILES and the matching files under template/ as the only source list. Do not copy starter-only paths such as docs/ui-study/, examples/, tools/ or tests/. Do not overwrite existing files blindly. Skip template/README.md. Keep this repository's current behavior. Run its real check command. Report what you added, merged, skipped and verified.
+
+The [adoption guide](docs/adopt.md) separates copies that are safe when a
+path is missing from the merges that need judgment.
 
 ## First UI delivery
 
