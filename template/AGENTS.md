@@ -4,8 +4,9 @@
 Everything below is an application of this principle.
 
 Start with [README.md](README.md) for the user outcome and local setup.
-Run `make help` for commands. If the project is still empty, follow the
-first delivery instructions as part of the first feature.
+Run `make help`. Reuse commands, tests and skills when their assumptions
+still hold. For an empty project, follow the first delivery instructions
+as part of the first feature.
 
 ## Before editing
 
@@ -45,6 +46,11 @@ first delivery instructions as part of the first feature.
 - After a serious miss or repeated correction, [prevent a repeat](docs/hardening.md).
   Prove the change catches the mistake and accepts a valid alternative.
   [Assess readiness](docs/readiness.md) before reducing review.
+- Automate recurring work when the likely savings justify upkeep. Extend
+  existing tests or commands first. List new commands in `make help`.
+  For recurring judgment calls, record conditions and exceptions in the
+  relevant skill or decision. Retire obsolete steps while preserving
+  current guarantees.
 - Keep entry points, public contracts and user instructions current. Record
   durable trade-offs and useful failure lessons near the affected area. Keep
   temporary evidence in ignored `.handoff/` and skip routine success logs.

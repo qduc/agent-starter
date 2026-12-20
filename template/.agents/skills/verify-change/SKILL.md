@@ -13,6 +13,10 @@ description: Plan and run verification for a behavior change or regression fix, 
    on failure too. Avoid real user data, paid services and production writes.
 3. Exercise the changed boundary. Confirm test discovery and inspect the
    actual output. Add durable coverage for important guarantees.
+   For a recurring manual check, introduce a plausible regression in a
+   disposable copy. Run both the manual check and the regular suite. If
+   only the manual check catches it, add the smallest stable case to the
+   suite when cheap enough to run routinely.
 
 | Change | Useful evidence | Common blind spot |
 | --- | --- | --- |
@@ -20,7 +24,8 @@ description: Plan and run verification for a behavior change or regression fix, 
 | UI | [Inspect the running UI](../ui-craft/SKILL.md) at first use and on return. Try the action, cancellation and retry. Verify focus and saved state. Keep the final renders. | A screenshot misses broken interactions. Browser checks miss native integration. |
 | Persistence | Load an older fixture, interrupt a write, reopen and compare data. | A successful save can still lose prior state. |
 | Refactor | [Compare builds](../../../docs/hardening.md) on identical cases, including defaults and errors. | Both builds can share the same defect. |
-| Verification rule | Break the protected behavior in a disposable copy and check the diagnostic. Restore and rerun. | An unrelated failure can look like detection. |
+| Reusable procedure | Run the documented command on another case from a clean copy. | A script in `.handoff/` disappears on clone. |
+| Verification rule | In a disposable copy, break the behavior and check the diagnostic. Restore and rerun. Try another valid solution if the rule could exclude it. | A test can mistake a layout choice for a requirement. |
 
 4. Run `make check` after the last relevant edit. For failures, capture the
    smallest reproducer. Compare the same command and environment on the base
