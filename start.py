@@ -10,6 +10,7 @@ FILES = (
     ".agents/skills/verify-change/SKILL.md",
     ".editorconfig",
     ".gitattributes",
+    ".githooks/pre-commit",
     ".github/workflows/check.yml",
     ".gitignore",
     "AGENTS.md",
@@ -22,6 +23,10 @@ FILES = (
     "docs/readiness.md",
     "docs/ui-judgment.md",
     "scripts/compare.sh",
+    "scripts/evidence.sh",
+    "scripts/guard.sh",
+    "scripts/receipt.sh",
+    "scripts/release.sh",
     "scripts/replay.sh",
 )
 
@@ -46,6 +51,8 @@ def create(destination, name, purpose):
         output.parent.mkdir(exist_ok=True, parents=True)
         with output.open("xb") as stream:
             stream.write(content)
+        if (TEMPLATE / path).stat().st_mode & 0o111:
+            output.chmod(0o755)
 
 
 def main():

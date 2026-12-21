@@ -1,0 +1,10 @@
+#!/bin/sh
+# Run the staged guard, not an unstaged half-edited copy.
+set -eu
+dir=$(mktemp -d "${TMPDIR:-/tmp}/pre-commit.XXXXXXXX")
+trap 'rm -rf "$dir"' EXIT
+if git cat-file -e :scripts/guard.sh 2>/dev/null; then
+    git checkout-index --prefix="$dir/" -- scripts/guard.sh
+    exec sh "$dir/scripts/guard.sh"
+fi
+exec sh scripts/guard.sh

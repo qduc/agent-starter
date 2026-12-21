@@ -356,3 +356,190 @@ class StarterTest(unittest.TestCase):
         helper.write_text('echo "standard 10"\necho "child 5"\n')
         self.make("check")
         self.assertIn("Original probe disagrees", self.pr_check(fails=True))
+
+    def test_guard_blocks_private_paths_secrets_and_markers_without_echoing_secret(self):
+        self.generate()
+        self.command("git", "init", "-q", cwd=self.project)
+        (self.project / ".env.example").write_text("API_KEY=replace-me\n")
+        self.command("git", "add", ".", cwd=self.project)
+        self.make("guard")
+
+        # Private paths
+        for bad_path in (".env", ".handoff/notes.txt", "cert.pem"):
+            with self.subTest(bad_path=bad_path):
+                target = self.project / bad_path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("private\n")
+                self.command("git", "add", "-f", bad_path, cwd=self.project)
+                output = self.make("guard", fails=True)
+                self.assertIn("Private or generated path", output)
+                self.command("git", "rm", "-qf", "--cached", bad_path, cwd=self.project)
+                target.unlink()
+
+        # Secret content (must not echo the secret value)
+        secret = "sk-" + "A1b2C3d4" * 5
+        leaked = self.project / "leaked.txt"
+        leaked.write_text(f"token={secret}\n")
+        self.command("git", "add", "leaked.txt", cwd=self.project)
+        output = self.make("guard", fails=True)
+        self.assertIn("Possible credential", output)
+        self.assertNotIn(secret, output)
+        self.command("git", "rm", "-qf", "--cached", "leaked.txt", cwd=self.project)
+        leaked.unlink()
+
+        # Conflict marker
+        conflict = self.project / "conflict.txt"
+        conflict.write_text("<<<<<<< HEAD\na\n=======\nb\n>>>>>>> other\n")
+        self.command("git", "add", "conflict.txt", cwd=self.project)
+        self.assertIn("Whitespace or conflict markers", self.make("guard", fails=True))
+        self.command("git", "rm", "-qf", "--cached", "conflict.txt", cwd=self.project)
+        conflict.unlink()
+
+        # Oversized staged blob (> 5 MiB)
+        large = self.project / "large.bin"
+        large.write_bytes(b"x" * (5 * 1024 * 1024 + 1))
+        self.command("git", "add", "large.bin", cwd=self.project)
+        self.assertIn("exceeds 5 MiB", self.make("guard", fails=True))
+
+    def test_hooks_installs_safely_and_runs_staged_guard_on_commit(self):
+        self.generate()
+        self.command("git", "init", "-q", cwd=self.project)
+
+        # Refuses to clobber an existing executable hook
+        existing = self.project / ".git/hooks/pre-commit"
+        existing.write_text("#!/bin/sh\nexit 0\n")
+        existing.chmod(0o755)
+        self.assertIn("Existing hooks found", self.make("hooks", fails=True))
+        existing.unlink()
+
+        self.make("hooks")
+        self.assertEqual(
+            self.command("git", "config", "--get", "core.hooksPath", cwd=self.project).strip(),
+            ".githooks",
+        )
+        self.command("git", "add", ".", cwd=self.project)
+        self.command(
+            "git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+            "commit", "-qm", "Initial", cwd=self.project,
+        )
+
+        # Even if unstaged guard.sh is weakened, pre-commit runs the staged copy
+        (self.project / "scripts/guard.sh").write_text("#!/bin/sh\nexit 0\n")
+        (self.project / "secret.txt").write_text("-----BEGIN RSA PRIVATE KEY-----\nabc\n")
+        self.command("git", "add", "secret.txt", cwd=self.project)
+        output = self.command(
+            "git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+            "commit", "-qm", "Leak", cwd=self.project, fails=True,
+        )
+        self.assertIn("Possible credential", output)
+
+    def test_check_receipt_detects_stale_source_and_mid_run_mutation(self):
+        self.wire_checks()
+        self.accept_checks()
+        self.make("check")
+        self.assertIn(
+            "matches current source",
+            self.command("sh", "scripts/receipt.sh", "verify", cwd=self.project),
+        )
+
+        # Editing source after make check invalidates the receipt
+        self.price.write_text("standard 10\nchild 6\n")
+        output = self.command("sh", "scripts/receipt.sh", "verify", cwd=self.project, fails=True)
+        self.assertIn("Stale check receipt", output)
+
+        # Re-running make check and committing the exact checked tree keeps receipt valid
+        self.expected.write_text("standard 10\nchild 6\n")
+        self.make("check")
+        self.command("git", "add", "price", "checks/tickets.expected", cwd=self.project)
+        self.command(
+            "git", "-c", "user.name=Test", "-c", "user.email=test@example.invalid",
+            "commit", "-qm", "Update child price", cwd=self.project,
+        )
+        self.assertIn(
+            "matches current source",
+            self.command("sh", "scripts/receipt.sh", "verify", cwd=self.project),
+        )
+
+        # Mutating a tracked file during check fails with STALE and leaves no receipt
+        makefile = self.project / "Makefile"
+        makefile.write_text(
+            makefile.read_text().replace(
+                "@cp price .handoff/price",
+                "@cp price .handoff/price && echo mut >> README.md",
+            )
+        )
+        output = self.make("check", fails=True)
+        self.assertIn("STALE: checkout changed during check", output)
+        self.assertFalse((self.project / ".handoff/check.receipt").exists())
+
+    def test_release_check_rehearses_clean_archive_and_scrubs_environment(self):
+        self.wire_checks()
+        # Require clean env (no caller PERSONAL_TOKEN and no untracked .env)
+        makefile = self.project / "Makefile"
+        makefile.write_text(
+            makefile.read_text().replace(
+                "@test -s .handoff/price",
+                "@test -s .handoff/price && test -z \"$$PERSONAL_TOKEN\" && test ! -f .env",
+            )
+        )
+        self.accept_checks()
+
+        # Ignored local .env and caller env var must not leak into clean archive
+        (self.project / ".env").write_text("SECRET=local\n")
+        output = self.command(
+            "make", "release-check", cwd=self.project,
+            settings={"PERSONAL_TOKEN": "should-be-scrubbed"},
+        )
+        self.assertIn("Clean-HEAD release check passed", output)
+
+        # Dirty working tree is rejected
+        self.price.write_text("standard 10\nchild 9\n")
+        output = self.make("release-check", fails=True)
+        self.assertIn("clean HEAD", output)
+
+    def test_evidence_enforces_contract_order_checksums_and_source_freshness(self):
+        self.wire_checks()
+        self.accept_checks()
+        self.assertIn("No completed evidence run", self.make("evidence", fails=True))
+
+        contract = self.project / "checks/acceptance.txt"
+        contract.write_text("# Ordered user outcomes\nopen User opens the app\nsave User saves a change\n")
+        shot = self.base / "saved.txt"
+        shot.write_text("saved ok\n")
+
+        # Out-of-order step is rejected; incomplete finish is marked FAILED
+        run_dir = self.command(
+            "sh", "scripts/evidence.sh", "start", "checks/acceptance.txt", cwd=self.project
+        ).strip()
+        bad_order = self.command(
+            "sh", "scripts/evidence.sh", "pass", run_dir, "save", cwd=self.project, fails=True
+        )
+        self.assertIn("Unexpected acceptance step", bad_order)
+        self.command("sh", "scripts/evidence.sh", "pass", run_dir, "open", cwd=self.project)
+        self.command("sh", "scripts/evidence.sh", "finish", run_dir, cwd=self.project, fails=True)
+        self.assertIn("FAILED", self.make("evidence", fails=True))
+
+        # Full run with artifact verifies cleanly
+        run_dir = self.command(
+            "sh", "scripts/evidence.sh", "start", "checks/acceptance.txt", cwd=self.project
+        ).strip()
+        self.command("sh", "scripts/evidence.sh", "pass", run_dir, "open", cwd=self.project)
+        self.command(
+            "sh", "scripts/evidence.sh", "pass", run_dir, "save", str(shot), cwd=self.project
+        )
+        self.assertIn(
+            "VERIFIED: 2/2 outcomes",
+            self.command("sh", "scripts/evidence.sh", "finish", run_dir, cwd=self.project),
+        )
+        self.assertIn("VERIFIED: 2 outcomes", self.make("evidence"))
+
+        # Tampering with an artifact is caught by manifest verification
+        artifact = self.project / run_dir / "saved.txt"
+        artifact.write_text("tampered\n")
+        self.assertIn("Changed evidence: saved.txt", self.make("evidence", fails=True))
+        artifact.write_text("saved ok\n")
+        self.make("evidence")
+
+        # Editing source after evidence run marks evidence STALE
+        self.price.write_text("standard 10\nchild 8\n")
+        self.assertIn("STALE: checkout changed", self.make("evidence", fails=True))

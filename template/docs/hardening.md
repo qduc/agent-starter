@@ -104,3 +104,13 @@ Rerun on a fresh change before claiming agents improved. Replaying an old
 patch only establishes detection. Use the [readiness assessment](readiness.md)
 when deciding whether to expand autonomy. Keep a short note near the affected
 contract if it explains a recurring trap. Skip routine task logs.
+
+## Next time you touch…
+
+Keep a short index of deferred, trigger-bound follow-ups here instead of
+bloating an unrelated PR or losing them in chat. Add a trigger, the missing
+capability and how to prove it. Remove an entry once the fix or check lands.
+
+| Area / trigger | What to improve | How we'll know |
+| --- | --- | --- |
+| _Replace with a concrete trigger when an out-of-scope gap appears._ | _Smallest lasting fix, check or diagnostic to add next time._ | _Observable check that proves the gap is closed._ |

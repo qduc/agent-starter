@@ -55,6 +55,36 @@ compliance. They provide no estimate of this starter's effect on new projects.
   acceptance criteria outside the worker's control. Replaying past failures
   tests detection. Fresh tasks test transfer.
 
+## What Nekot adds
+
+- **Inspect the staged index before commit.** [scripts/guard.sh](../template/scripts/guard.sh)
+  checks staged paths, conflict markers, oversized blobs and common credential
+  patterns without echoing matched secrets. [.githooks/pre-commit](../template/.githooks/pre-commit)
+  runs the staged copy of the guard via `git checkout-index` so an unstaged
+  edit cannot weaken or break it.
+- **Bind checks to the exact source tree.** [scripts/receipt.sh](../template/scripts/receipt.sh)
+  fingerprints non-ignored files before and after `make check`, fails if the
+  tree mutates mid-run and writes `.handoff/check.receipt` so stale runs cannot
+  be cited after later edits.
+- **Keep parallel worktrees outside the repository.** Prefer a sibling
+  directory (such as `../<repo>-tasks/<name>`) over in-repo `.worktrees/` so
+  linters, bundlers and test runners do not traverse linked checkouts.
+- **Separate claim strength and deferred follow-ups.**
+  [verify-change](../template/.agents/skills/verify-change/SKILL.md) uses
+  explicit status labels (`CHECKED`, `EXERCISED`, `VERIFIED`, `FAILED`,
+  `BLOCKED`), and [hardening](../template/docs/hardening.md) includes a
+  trigger-indexed table (`Next time you touch…`) for out-of-scope follow-ups.
+- **Bind acceptance evidence to the checkout.**
+  [scripts/evidence.sh](../template/scripts/evidence.sh) records ordered
+  acceptance-contract steps and artifacts under `.handoff/`, checksums them in
+  `manifest.sha256` and verifies via `make evidence` that nothing is missing,
+  tampered or stale against the current source tree.
+- **Rehearse candidates from a clean archive.**
+  [scripts/release.sh](../template/scripts/release.sh) (`make release-check`)
+  requires a clean `HEAD`, exports it via `git archive` into a fresh temporary
+  directory and runs `make setup && make check` with a scrubbed environment so
+  untracked files or personal `.env` settings cannot mask packaging gaps.
+
 ## Defaults we left out
 
 - **One universal test policy.** Term2’s evidence experiment excludes permanent

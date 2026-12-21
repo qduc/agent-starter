@@ -31,22 +31,29 @@ as part of the first feature.
   migration. For UI work, inspect the actual render, fix visible problems
   and verify keyboard access and where focus returns before handoff.
 - Use disposable data for writes during verification. Keep secrets, local
-  settings and private evidence out of version control. Confirm authority
+  settings and private evidence out of version control; run `make guard`
+  before committing (`make hooks` enables it on commit). Confirm authority
   before destructive changes, external publication or deployment.
 - Split parallel work only across independent boundaries. Agree on ownership,
   base revision and integration order. Give each writer a separate checkout,
-  dependencies and outputs. Never switch or stash another worker's checkout.
-  One integrator reviews the combined diff and reruns the checks.
+  dependencies and outputs — prefer a sibling worktree directory (such as
+  `../<repo>-tasks/<name>`) rather than inside the repository so linters,
+  bundlers and test runners do not traverse it. Never switch or stash another
+  worker's checkout. One integrator reviews the combined diff and reruns the
+  checks.
 
 ## Verify and hand off
 
 - Follow [verify-change](.agents/skills/verify-change/SKILL.md) for behavior
-  changes. Run focused checks while iterating, then `make check`. Diagnose
-  failures before modifying a guard. Never weaken or omit a valid check
-  just to pass. If a guarantee changes, update its rationale and test together.
-- If a confirmed defect is outside scope, report it and preserve the smallest
-  safe reproducer in a test or documented steps with expected and actual
-  results. Reuse existing coverage when it already demonstrates the failure.
+  changes. Run focused checks while iterating, then `make check`. Confirm the
+  freshness receipt (`sh scripts/receipt.sh verify`) before claiming a check
+  covers the current tree. Diagnose failures before modifying a guard. Never
+  weaken or omit a valid check just to pass. If a guarantee changes, update
+  its rationale and test together.
+- If a confirmed defect or follow-up is outside scope, report it and preserve
+  either the smallest safe reproducer or a trigger-indexed entry in
+  [hardening](docs/hardening.md). Reuse existing coverage when it already
+  demonstrates the failure.
 - After a serious miss or repeated correction, [prevent a repeat](docs/hardening.md).
   Prove the change catches the mistake and accepts a valid alternative.
   [Assess readiness](docs/readiness.md) before reducing review.

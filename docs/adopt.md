@@ -17,6 +17,7 @@ Read `FILES` in [start.py](../start.py). Copy only those paths, taken from
 - `.agents/skills/verify-change/SKILL.md`
 - `.editorconfig`
 - `.gitattributes`
+- `.githooks/pre-commit`
 - `.github/workflows/check.yml`
 - `.gitignore`
 - `AGENTS.md`
@@ -29,6 +30,10 @@ Read `FILES` in [start.py](../start.py). Copy only those paths, taken from
 - `docs/readiness.md`
 - `docs/ui-judgment.md`
 - `scripts/compare.sh`
+- `scripts/evidence.sh`
+- `scripts/guard.sh`
+- `scripts/receipt.sh`
+- `scripts/release.sh`
 - `scripts/replay.sh`
 
 Leave starter-only files out of the project: `start.py`, the starter
@@ -47,7 +52,12 @@ Copy these files when the destination path is missing:
 
 - `.agents/skills/ui-craft/SKILL.md`
 - `.agents/skills/verify-change/SKILL.md`
+- `.githooks/pre-commit`
 - `scripts/compare.sh`
+- `scripts/evidence.sh`
+- `scripts/guard.sh`
+- `scripts/receipt.sh`
+- `scripts/release.sh`
 - `scripts/replay.sh`
 - `docs/hardening.md`
 - `docs/readiness.md`
@@ -60,10 +70,11 @@ repository's existing ignore rules. If `.gitignore` is missing, copy
 
 ## Judgment steps
 
-- Wire `scripts/replay.sh` and this repository's real check commands into
-  the existing task runner and CI. Do not add a conflicting `Makefile` or a
-  duplicate failing workflow when those files already exist. The template
-  [Makefile](../template/Makefile) and
+- Wire `scripts/replay.sh`, `scripts/guard.sh`, `scripts/receipt.sh`,
+  `scripts/evidence.sh`, `scripts/release.sh` and this repository's real check
+  commands into the existing task runner and CI. Do not add a conflicting
+  `Makefile` or a duplicate failing workflow when those files already exist. The
+  template [Makefile](../template/Makefile) and
   [workflow](../template/.github/workflows/check.yml) fail on purpose until
   a new project is configured. Copy them only when the repository has no
   equivalent, then replace the failing recipes with the real commands.

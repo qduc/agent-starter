@@ -27,13 +27,24 @@ description: Plan and run verification for a behavior change or regression fix, 
 | Reusable procedure | Run the documented command on another case from a clean copy. | A script in `.handoff/` disappears on clone. |
 | Verification rule | In a disposable copy, break the behavior and check the diagnostic. Restore and rerun. Try another valid solution if the rule could exclude it. | A test can mistake a layout choice for a requirement. |
 
-4. Run `make check` after the last relevant edit. For failures, capture the
-   smallest reproducer. Compare the same command and environment on the base
-   before calling a failure pre-existing. Record flaky results honestly.
+4. Run `make check` after the last relevant edit. It records a source-freshness
+   receipt in `.handoff/check.receipt` and fails if files change mid-run. Run
+   `sh scripts/receipt.sh verify` before handoff to confirm no later edit
+   invalidated the run. For multi-step acceptance journeys, record contract
+   evidence with `scripts/evidence.sh` (`start`/`pass`/`finish`) and verify
+   freshness with `make evidence`. Before cutting a candidate or PR, run
+   `make release-check` on a clean `HEAD` to rehearse `make setup && make check`
+   from an isolated `git archive` with a scrubbed environment. For failures,
+   capture the smallest reproducer. Compare the same command and environment on
+   the base before calling a failure pre-existing. Record flaky results honestly.
 5. For irreversible, high-impact or cross-cutting changes, seek an independent
    check from the acceptance criteria when available. Give the reviewer the
    revision, constraints and fixture, leaving them free to choose the probe.
    Keep acceptance probes outside the patch. Report missing independent coverage.
-6. Report requested behavior, regressions and rule compliance separately.
-   Include the revision or dirty state, commands, skipped checks and risk.
-   If work pauses, leave the next action and reproduction steps in `.handoff/`.
+6. Report requested behavior, regressions and rule compliance separately using
+   explicit status labels: `CHECKED` (automated code checks passed on current
+   source), `EXERCISED` (a manual path ran on the current build), `VERIFIED`
+   (covered user outcomes were proven on the current build), `FAILED` or
+   `BLOCKED`. Never claim an earlier run covers later edits. Include the
+   revision or dirty state, commands, skipped checks and risk. If work pauses,
+   leave the next action and reproduction steps in `.handoff/`.
