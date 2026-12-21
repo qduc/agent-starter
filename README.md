@@ -1,199 +1,215 @@
 # Agent Starter
 
-Give a coding agent the outcome you want. Agent Starter gives it a workflow
-for making design decisions, building the feature and catching problems
-before you try it. Bring your own language, framework and coding agent.
+A stack-agnostic repository scaffold designed so **reality corrects the coding
+agent** — even when the agent forgets.
+
+Bring your own language, framework and coding agent. Generated repositories
+require only Git, Make and a POSIX shell, with no runtime link back to this
+starter.
 
 **[Start a project](#start-a-project)** ·
-[Compare seven first deliveries](https://qduc.github.io/agent-starter/first-delivery.html) ·
-[Explore the design history](https://qduc.github.io/agent-starter/)
+**[Adopt in an existing repo](#adopt-in-an-existing-repository)** ·
+**[Built-in safeguards](#built-in-safeguards)** ·
+**[UI craft](#ui-craft-for-projects-with-an-interface)** ·
+**[Design history](docs/practices.md)**
 
-Suppose you want to switch screenings at a film festival. Which films
-will you have to give up? Two agents built the same planner independently.
-Both identified conflicts. One let you review and replace both films in a single step.
+## Why this exists
 
-| Earlier guide | Revised guide |
-| --- | --- |
-| <img width="210" src="docs/ui-study/delivery/conflict-earlier.png" alt="Inline conflicts with individual Remove buttons"> | <img width="210" src="docs/ui-study/delivery/conflict-revised.png" alt="Confirmation listing the two films with a Replace both action"> |
+Prompting an agent to "be careful" fails in predictable ways: it commits a
+local `.env` or secret, tweaks one line after tests pass and still claims
+green, weakens a golden test to make CI pass, or ships a UI that passes unit
+tests while hiding the user's main decision.
 
-The revised guide asks the agent to anticipate that decision before
-choosing a layout or data model. [Read the trial and its limits](docs/ui-study/README.md#first-delivery-trial--december-15-2026),
-including where the simpler starter worked better.
+Agent Starter turns those rules into small, stack-agnostic checks in the
+repository itself:
 
-| When | Start here |
-| --- | --- |
-| Starting a project | [Generate a repository](#start-a-project) |
-| Adopting an existing repository | [Adoption guide](docs/adopt.md) |
-| Building an interface | [First delivery](#first-ui-delivery) · [UI skill](template/.agents/skills/ui-craft/SKILL.md) · [Design history](docs/ui-study/README.md) |
-| An agent missed a requirement or repeated a mistake | [Prevent the next failure](template/docs/hardening.md) |
-| A refactor must preserve behavior | [Compare two builds](#compare-two-builds) · [Keep a probe running](template/docs/hardening.md#keep-a-probe-running) |
-| Deciding whether to reduce review | [Readiness assessment](template/docs/readiness.md) and [paired trial tool](tools/README.md) |
+| Safeguard | Command | What it catches |
+| --- | --- | --- |
+| Staged-index guard | `make guard` (`make hooks`) | Private paths, conflict markers, blobs > 5 MiB and credentials in staged files — run from the staged copy on commit |
+| Freshness receipt | `make check` · `sh scripts/receipt.sh verify` | Files mutating mid-check or edited after `make check` before handoff |
+| Golden replay & build diff | `make compare` · `scripts/replay.sh` | Behavior regressions across refactors, or PRs that silently weaken `checks/*.expected` |
+| Acceptance evidence | `make evidence` · `scripts/evidence.sh` | Skipped/reordered acceptance steps, tampered artifacts or stale evidence runs |
+| Clean-HEAD rehearsal | `make release-check` | Builds that secretly depend on untracked files, personal `.env` or caller env vars |
+| UI craft *(optional)* | `.agents/skills/ui-craft/SKILL.md` | First-delivery layout, focus, recovery and narrow-screen flaws before handoff |
 
 ## Start a project
 
-With Python 3.9+, Git, Make and a POSIX shell, run
+Requires Python 3.9+ (only for `start.py`), Git, Make and a POSIX shell:
 
 ```sh
 git clone https://github.com/qduc/agent-starter.git
 cd agent-starter
-python3 start.py ../field-notes --name "Field Notes" \
-  --purpose "Help field researchers capture observations offline."
-cd ../field-notes
+python3 start.py ../my-project --name "My Project" \
+  --purpose "One sentence describing who it helps and how."
+cd ../my-project
 git init -b main
 make help
 ```
 
-Choose a **new** directory. The generator refuses existing paths, including
-empty directories. Omit `--name` to use the directory name. It copies a
-reviewed set of files and leaves Git initialization to you. There is no
-runtime link to this starter, no dependency install and no remote setup.
+`start.py` refuses existing paths (including empty directories and symlinks),
+copies only the reviewed allowlist in `FILES` and leaves Git initialization to
+you. Without Python, copy [template/](template/) (including dotfiles) into a
+new directory and replace `{name}` and `{purpose}` in its `README.md`.
 
-Without Python, copy the entire [template/](template/) directory, including
-dotfiles, into a **new** folder and replace `{name}` and `{purpose}` in its
-README. Use a clean source tree so you only copy the intended files.
-
-Open the new folder as the agent's workspace. A first request could be
-
-> Build a field notebook I can use on my phone without a network. I need to
-> save an observation while walking, reopen it tomorrow and tell apart two
-> notes from the same place. Reject a blank note without losing earlier work.
-
-Generated projects use Make and a POSIX shell. Choose the application stack
-with the first feature. **Setup, run, build, test and check deliberately fail
-until configured.** The generated README walks through that step. If you use
-GitHub Actions, wire the commands before the first push to avoid a red run.
+Generated `setup`, `run`, `build`, `test` and `check` targets **fail on
+purpose** until you wire your stack's real commands as part of the first
+feature.
 
 ## Adopt in an existing repository
 
-`start.py` refuses an existing path. To bring the workflow into a repository
-you already have, open that repository and give your coding agent:
+To bring these files into a repository you already have without overwriting
+existing setup, open that repository and give your coding agent:
 
 > Adopt Agent Starter in this repository. Clone https://github.com/qduc/agent-starter into a temporary directory outside this checkout and follow its docs/adopt.md. Use start.py FILES and the matching files under template/ as the only source list. Do not copy starter-only paths such as docs/ui-study/, examples/, tools/ or tests/. Do not overwrite existing files blindly. Skip template/README.md. Keep this repository's current behavior. Run its real check command. Report what you added, merged, skipped and verified.
 
-The [adoption guide](docs/adopt.md) separates copies that are safe when a
-path is missing from the merges that need judgment.
+See [docs/adopt.md](docs/adopt.md) for the exact allowlist, mechanical copies
+and judgment-based merges.
 
-## First UI delivery
+## Built-in safeguards
 
-Give the agent the audience, outcome and constraints. Include any references
-or strong preferences you already have. The generated project supplies the
-[design workflow](template/.agents/skills/ui-craft/SKILL.md) by default.
+### Staged-index guard and commit hook
 
-For the notebook above, the agent should decide how a researcher recognizes
-the right note before designing storage or choosing a layout. It should try
-the first capture, a list with similar entries, a failed save and reopening
-with no network. It should inspect the actual phone layout and fix anything
-that gets in the way. Expect a working path, visual evidence and explicit
-gaps at handoff. A sketch or prototype is still appropriate when requested.
+`make guard` ([scripts/guard.sh](template/scripts/guard.sh)) inspects the Git
+index — never the unstaged working tree — for unmerged paths, conflict markers,
+private/generated paths (`.env*` except `*.example`, `.handoff/`, `.worktrees/`,
+`.pem`/`.key`, etc.), files over 5 MiB and common credential patterns without
+echoing matched secrets.
 
-Release quality describes the requested work. Publishing, deployment and
-changes to real user data require their own authority.
+Run `make hooks` once to point `core.hooksPath` at
+[.githooks/](template/.githooks/pre-commit) (refusing to overwrite existing
+hooks). The `pre-commit` hook extracts and runs the *staged* `scripts/guard.sh`
+via `git checkout-index`, so an unstaged edit cannot weaken it.
 
-For offline comparisons, open [first-delivery.html](docs/ui-study/first-delivery.html)
-in a browser from your clone.
+### Source-freshness receipts
 
-## What the agent sees
+`make check` runs `build`, `test` and `scripts/replay.sh` inside
+[scripts/receipt.sh](template/scripts/receipt.sh). It fingerprints all
+non-ignored files before and after the run, fails with `STALE` if the checkout
+mutates mid-run and writes `.handoff/check.receipt`. Run
+`sh scripts/receipt.sh verify` before handoff to prove no later edit
+invalidated the run.
 
-| File | Role |
-| --- | --- |
-| [README.md](template/README.md) | Project name, purpose and instructions for the first delivery |
-| [AGENTS.md](template/AGENTS.md) | Scope, ownership, parallel work, verification and handoff. [CLAUDE.md](template/CLAUDE.md) imports it. |
-| [Makefile](template/Makefile) and [workflow](template/.github/workflows/check.yml) | Local command names and the exact sequence CI runs |
-| [Architecture](template/docs/architecture.md) and [decisions](template/docs/decisions.md) | Where behavior lives and why important trade-offs were made |
-| [ui-craft](template/.agents/skills/ui-craft/SKILL.md) and [case notes](template/docs/ui-judgment.md) | How to prioritize content, compare visual directions, interpret feedback and check the real workflow |
-| [verify-change](template/.agents/skills/verify-change/SKILL.md) | A task-specific skill, also readable as plain Markdown |
-| [Hardening](template/docs/hardening.md) and [readiness](template/docs/readiness.md) | How to prevent a repeat failure, [compare builds](template/scripts/compare.sh) and assess independent delivery |
-| [.gitignore](template/.gitignore) | Local environment files, scratch handoffs and worktrees |
+### Build comparison and golden replay
 
-[How Term2, Branchwork and Legacis informed these defaults](docs/practices.md)
-explains which conventions carried over and which remain project-specific.
-
-## Study a design decision
-
-Open [The first screens](docs/ui-study/first-screens.html) locally to see
-the earliest Term2 Web and Branchwork interfaces. Then use
-[Where should my eye focus?](docs/ui-study/index.html) to compare four
-later decisions, including three visual directions and the owner's final
-combination.
-
-The [research notes](docs/ui-study/README.md) trace the decisions to the
-original revisions and distinguish owner feedback from interpretation. New
-projects get the UI skill and short case notes. The historical screenshots
-stay in this starter.
-
-## Compare two builds
-
-Generated projects include `make compare`. Give it two built directories and
-one trusted executable that observes each through the same public interface.
-The [probe contract](template/docs/hardening.md) works across languages.
-
-Try the [word-count CLI](examples/python-cli/) from the starter root.
-This example keeps CLI dependencies out of the word counter. It exercises
-the packaged artifact and checks the import rule independently.
+`make compare` ([scripts/compare.sh](template/scripts/compare.sh)) runs one
+trusted executable probe against two independently built trees (`BASE` and
+`CANDIDATE`) in isolated temporary directories and diffs their stdout. Try it
+with the bundled [word-count CLI](examples/python-cli/):
 
 ```sh
 make -C examples/python-cli setup
 make -C examples/python-cli run
 make -C examples/python-cli check
-```
-
-The run prints `2`. To exercise a regression that passes both checks, run
-
-```sh
 python3 -m unittest discover -v -s tests -k test_compare_catches
 ```
 
-This test builds two disposable copies. One mishandles nonbreaking spaces.
-The [independent probe](examples/python-cli/probe) reports two words in the
-original and one in the modified copy. The test passes only if the comparison
-fails with that specific difference. The example stays outside new projects.
+For ongoing regression coverage, commit an executable `checks/NAME.probe`
+alongside its reviewed `checks/NAME.expected`. `make check` runs every pair
+locally, and [CI](template/.github/workflows/check.yml) runs
+[scripts/replay.sh](template/scripts/replay.sh) independently with
+`REPLAY_BASE`: if a PR edits both code and an expected result, `replay.sh`
+builds the base commit in a temporary worktree and proves the probe still
+reproduces the old results on base. See
+[docs/hardening.md](template/docs/hardening.md).
 
-For a workflow worth checking on every change, keep a small executable
-`checks/NAME.probe` beside its reviewed `checks/NAME.expected` results.
-Generated projects run them through `make check`. If a pull request changes
-an established result along with files outside `checks/`, CI also checks
-the previous behavior on the base revision. No label or extra command is
-needed. [See when to use replay](template/docs/hardening.md#keep-a-probe-running).
+### Contract-bound acceptance evidence
+
+For multi-step user journeys (CLI, API or browser), declare ordered outcomes in
+a contract file (`step_id description`) and drive
+[scripts/evidence.sh](template/scripts/evidence.sh):
+
+```sh
+run_dir=$(sh scripts/evidence.sh start checks/acceptance.txt)
+sh scripts/evidence.sh pass "$run_dir" open
+sh scripts/evidence.sh pass "$run_dir" save path/to/artifact.png
+sh scripts/evidence.sh finish "$run_dir"
+make evidence
+```
+
+`finish` writes `report.md` and `manifest.sha256` under `.handoff/`. `make
+evidence` verifies that all contract steps passed in order, every artifact
+matches its checksum and the checkout's source fingerprint has not changed
+since the run.
+
+### Clean-HEAD archive rehearsal
+
+`make release-check` ([scripts/release.sh](template/scripts/release.sh))
+requires a clean Git `HEAD`, exports it via `git archive` into a fresh
+temporary directory and runs `make setup && make check` under `env -i`. It
+catches missing tracked files and accidental reliance on local `.env` or
+personal shell variables before a PR or release.
+
+## What the agent sees
+
+| File | Role |
+| --- | --- |
+| [README.md](template/README.md) | Project purpose and first-delivery wiring checklist |
+| [AGENTS.md](template/AGENTS.md) | Scope, sibling worktrees, verification rules and handoff ([CLAUDE.md](template/CLAUDE.md) imports it) |
+| [Makefile](template/Makefile) · [check.yml](template/.github/workflows/check.yml) | Shared local and CI commands (`setup`, `build`, `test`, `check`, `guard`, `hooks`, `evidence`, `release-check`, `compare`) |
+| [.agents/skills/verify-change/SKILL.md](template/.agents/skills/verify-change/SKILL.md) | Verification checklist and explicit status labels (`CHECKED`, `EXERCISED`, `VERIFIED`, `FAILED`, `BLOCKED`) |
+| [.agents/skills/ui-craft/SKILL.md](template/.agents/skills/ui-craft/SKILL.md) · [ui-judgment.md](template/docs/ui-judgment.md) | Pre-code UI design, self-review and concrete failure examples (skip for non-UI repos) |
+| [architecture.md](template/docs/architecture.md) · [decisions.md](template/docs/decisions.md) | Where behavior lives and why durable trade-offs were made |
+| [hardening.md](template/docs/hardening.md) · [readiness.md](template/docs/readiness.md) | Repeat-failure prevention, trigger-indexed follow-ups (`Next time you touch…`) and autonomy evaluation |
+| [scripts/](template/scripts/) · [.githooks/pre-commit](template/.githooks/pre-commit) | POSIX `guard.sh`, `receipt.sh`, `compare.sh`, `replay.sh`, `evidence.sh`, `release.sh` and staged commit hook |
+| [.gitignore](template/.gitignore) | Excludes `.env*` (except `.env.example`), `.handoff/` and `.worktrees/` |
+
+See [docs/practices.md](docs/practices.md) for how real projects (Term2,
+Branchwork, Legacis and Nekot) shaped these defaults and what was deliberately
+left out.
+
+## UI craft (for projects with an interface)
+
+If your project has a user interface, generated repositories include
+[ui-craft](template/.agents/skills/ui-craft/SKILL.md) and
+[ui-judgment.md](template/docs/ui-judgment.md) so the agent plans content
+hierarchy, edge cases, focus and recovery *before* picking components — and
+inspects the running render before handoff. Non-UI projects can skip both files.
+
+The starter also preserves the research behind those rules (not copied into
+generated projects):
+
+- [First-delivery comparisons](https://qduc.github.io/agent-starter/first-delivery.html)
+  ([local copy](docs/ui-study/first-delivery.html))
+- [Design history and screenshots](https://qduc.github.io/agent-starter/)
+  ([notes](docs/ui-study/README.md), [first screens](docs/ui-study/first-screens.html),
+  [later decisions](docs/ui-study/index.html))
 
 ## Measure agent performance
 
-For consequential changes to how agents work, use the generated
-[readiness guide](template/docs/readiness.md) to plan a small paired trial.
-Have a separate evaluator record outcomes, then from the starter run
+Before reducing human review on a workflow, use
+[docs/readiness.md](template/docs/readiness.md) to run a small paired trial
+with an independent evaluator, then summarize the CSV from this starter:
 
 ```sh
 python3 tools/assess.py trial.csv
 ```
 
-The [CSV example and field definitions](tools/README.md) show how to track
-behavior, regressions, constraints, assistance and review time separately.
-The tool summarizes recorded evidence. It cannot run agents or verify who
-graded them. Keep the evaluator and withheld cases outside the worker's
-checkout. Ordinary feature work needs no trial log or Python dependency.
+See [tools/README.md](tools/README.md) for the schema and example data. Keep
+withheld grading cases outside the worker's checkout. Ordinary feature work
+needs no trial log.
 
 ## Maintain this starter
 
-Run `make setup && make check` with Python 3.9+, Git, Make, a POSIX shell,
-`mktemp`, `grep` and `diff`.
-The standard-library tests create temporary projects, exercise the CLI and
-Git ignore rules, and prove that a broken example fails verification.
-Run one test with
-`python3 -m unittest discover -s tests -k test_unwired_project`.
+Run `make setup && make check` (requires Python 3.9+, Git, Make, a POSIX shell,
+`mktemp`, `grep` and `diff`). Run a single test with:
 
-Edit the `FILES` list in [start.py](start.py) when adding exported files
-to [template/](template/). Only the project README uses Python format fields.
-Double literal braces there. The root workflow tests the generator. The
-workflow under `template/` belongs to generated projects.
+```sh
+python3 -m unittest discover -s tests -k test_unwired_project
+```
+
+When adding exported files under [template/](template/), update `FILES` in
+[start.py](start.py) and the allowlist in [docs/adopt.md](docs/adopt.md). Only
+`template/README.md` uses Python `.format()` placeholders (`{name}`,
+`{purpose}`); double literal braces there.
 
 ## License and credits
 
-The generator, guides and template are available under the [MIT License](LICENSE).
-The generator leaves the license for your own application up to you. When
+The generator, guides and template are available under the
+[MIT License](LICENSE). Generated projects choose their own license; when
 redistributing copies or substantial portions of Agent Starter, including
 template material, keep the copyright and permission notice with them.
 
 The [design study](docs/ui-study/README.md) credits the original
 [Term2](https://github.com/qduc/term2) and
-[Branchwork](https://github.com/qduc/branchwork) interfaces. Screenshots
-illustrate the research and stay out of generated projects. The license
-above does not cover third-party artwork, product marks or source repositories.
+[Branchwork](https://github.com/qduc/branchwork) interfaces. Screenshots stay
+in this starter and are not covered by the MIT license above.
