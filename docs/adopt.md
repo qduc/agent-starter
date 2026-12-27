@@ -18,6 +18,7 @@ Read `FILES` in [start.py](../start.py). Copy only those paths, taken from
 - `.editorconfig`
 - `.gitattributes`
 - `.githooks/pre-commit`
+- `.github/PULL_REQUEST_TEMPLATE.md`
 - `.github/workflows/check.yml`
 - `.gitignore`
 - `AGENTS.md`
@@ -53,6 +54,7 @@ Copy these files when the destination path is missing:
 - `.agents/skills/ui-craft/SKILL.md`
 - `.agents/skills/verify-change/SKILL.md`
 - `.githooks/pre-commit`
+- `.github/PULL_REQUEST_TEMPLATE.md`
 - `scripts/compare.sh`
 - `scripts/evidence.sh`
 - `scripts/guard.sh`
@@ -79,9 +81,11 @@ repository's existing ignore rules. If `.gitignore` is missing, copy
   a new project is configured. Copy them only when the repository has no
   equivalent, then replace the failing recipes with the real commands.
 - If `AGENTS.md` or `CLAUDE.md` already exists, merge the starter guidance
-  without dropping project rules. The template [CLAUDE.md](../template/CLAUDE.md)
-  is a one-line import of `AGENTS.md`. Keep that import only when it does
-  not discard an existing Claude guide.
+  without dropping project rules. Keep `AGENTS.md` as the single canonical
+  instruction file and point or symlink any tool-specific instruction files to
+  it instead of maintaining separate copies that drift apart. The template
+  [CLAUDE.md](../template/CLAUDE.md) is a one-line import of `AGENTS.md`; keep
+  that import only when it does not discard an existing Claude guide.
 - Write [docs/architecture.md](../template/docs/architecture.md) and
   [docs/decisions.md](../template/docs/decisions.md) from the real codebase.
   Do not commit the empty-repo stubs. The architecture stub currently says

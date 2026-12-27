@@ -16,9 +16,10 @@ starter.
 ## Why this exists
 
 Prompting an agent to "be careful" fails in predictable ways: it commits a
-local `.env` or secret, tweaks one line after tests pass and still claims
-green, weakens a golden test to make CI pass, or ships a UI that passes unit
-tests while hiding the user's main decision.
+local `.env` or secret, mocks out the database or HTTP client to get a green
+unit test, tweaks one line after tests pass and still claims green, weakens a
+golden test to make CI pass, or ships a UI that passes unit tests while hiding
+the user's main decision.
 
 Agent Starter turns those rules into small, stack-agnostic checks in the
 repository itself:
@@ -145,8 +146,8 @@ personal shell variables before a PR or release.
 | --- | --- |
 | [README.md](template/README.md) | Project purpose and first-delivery wiring checklist |
 | [AGENTS.md](template/AGENTS.md) | Scope, sibling worktrees, verification rules and handoff ([CLAUDE.md](template/CLAUDE.md) imports it) |
-| [Makefile](template/Makefile) · [check.yml](template/.github/workflows/check.yml) | Shared local and CI commands (`setup`, `build`, `test`, `check`, `guard`, `hooks`, `evidence`, `release-check`, `compare`) |
-| [.agents/skills/verify-change/SKILL.md](template/.agents/skills/verify-change/SKILL.md) | Verification checklist and explicit status labels (`CHECKED`, `EXERCISED`, `VERIFIED`, `FAILED`, `BLOCKED`) |
+| [Makefile](template/Makefile) · [check.yml](template/.github/workflows/check.yml) · [PR template](template/.github/PULL_REQUEST_TEMPLATE.md) | Shared local and CI commands (`setup`, `build`, `test`, `check`, `guard`, `hooks`, `evidence`, `release-check`, `compare`) and PR evidence checklist |
+| [.agents/skills/verify-change/SKILL.md](template/.agents/skills/verify-change/SKILL.md) | Real-boundary verification ladder, negative controls, anti-mock checks and status labels (`CHECKED`, `EXERCISED`, `VERIFIED`, `FAILED`, `BLOCKED`) |
 | [.agents/skills/ui-craft/SKILL.md](template/.agents/skills/ui-craft/SKILL.md) · [ui-judgment.md](template/docs/ui-judgment.md) | Pre-code UI design, self-review and concrete failure examples (skip for non-UI repos) |
 | [architecture.md](template/docs/architecture.md) · [decisions.md](template/docs/decisions.md) | Where behavior lives and why durable trade-offs were made |
 | [hardening.md](template/docs/hardening.md) · [readiness.md](template/docs/readiness.md) | Repeat-failure prevention, trigger-indexed follow-ups (`Next time you touch…`) and autonomy evaluation |

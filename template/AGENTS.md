@@ -45,11 +45,23 @@ as part of the first feature.
 ## Verify and hand off
 
 - Follow [verify-change](.agents/skills/verify-change/SKILL.md) for behavior
-  changes. Run focused checks while iterating, then `make check`. Confirm the
-  freshness receipt (`sh scripts/receipt.sh verify`) before claiming a check
-  covers the current tree. Diagnose failures before modifying a guard. Never
-  weaken or omit a valid check just to pass. If a guarantee changes, update
-  its rationale and test together.
+  changes. Assume the stack underneath hides bugs that unit tests cannot see:
+  - Unit tests prove local pure logic only (parsers, math, state transitions,
+    edge cases); they do not prove the system works.
+  - Never mock failure boundaries (database, network, filesystem,
+    serialization, subprocesses, third-party APIs) just to turn a check green,
+    and do not write tests that mirror implementation details or assert mock
+    call counts.
+  - Require real boundary evidence from `make check` (never hand-picking a
+    unit-test runner as final proof) and show the raw command and output.
+    Confirm the freshness receipt (`sh scripts/receipt.sh verify`) before
+    claiming a check covers the current tree.
+  - If the environment prevents hitting a real boundary, state what was
+    verified, what could not be verified and what could still break in
+    production. Never pass off a mocked test as end-to-end confidence.
+- Diagnose failures before modifying a guard. Never weaken or omit a valid
+  check just to pass. If a guarantee changes, update its rationale and test
+  together.
 - If a confirmed defect or follow-up is outside scope, report it and preserve
   either the smallest safe reproducer or a trigger-indexed entry in
   [hardening](docs/hardening.md). Reuse existing coverage when it already

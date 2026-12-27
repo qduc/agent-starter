@@ -24,6 +24,7 @@ refactor. Start with one user workflow. A routine edit needs only the
 | A refactor silently changed defaults | Compare the two builds on the same inputs. | Include defaults, overrides, invalid data and threshold neighbors. |
 | A module keeps importing UI code | Use the stack's dependency checker at the affected boundary. | Reject a forbidden import with location and remedy. Accept a legitimate neighbor. |
 | A worker passed local tests but missed the request | Check the user-visible invariant through the real entry point. | Replay the wrong patch and a correct alternative. Reserve a fresh case for review. |
+| Tests passed by mocking out a failing boundary | Replace or pair mocked tests with a real boundary test or `checks/*.probe` in `make check`; add a stack-appropriate lint rule if mock abuse repeats. | Break the real boundary in a disposable copy and confirm `make check` fails. |
 | A guard blocked a valid solution | Reproduce the false alarm independently. Narrow the rule to the actual risk. | Retain both the valid solution and the violation as controls. |
 
 ## Compare builds before a refactor lands

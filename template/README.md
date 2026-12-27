@@ -19,7 +19,8 @@ rendered review and corrections before presenting the result.
 2. Replace the failing rule in [Makefile](Makefile) with separate recipes.
    Make setup repeatable. Give run a safe local default. Build before testing
    built outputs. Remove irrelevant targets and update help. Include applicable
-   formatting, lint and type checks in `make check` without modifying files.
+   formatting, lint, type checks and real boundary or smoke checks (not only
+   mocked unit tests) in `make check` without modifying files.
 3. Exercise one success and one meaningful failure through the real entry point.
    Verify the test catches a deliberate break in a disposable copy. Run
    `make setup && make check` from a fresh checkout of the change. Before the

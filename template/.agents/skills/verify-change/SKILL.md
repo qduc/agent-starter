@@ -6,17 +6,26 @@ description: Plan and run verification for a behavior change or regression fix, 
 # Verify a change
 
 1. Write down the observable result and one thing that must stay unchanged.
-   Pick the cheapest check that would fail if each claim were wrong.
-   For a fix, reproduce the symptom before editing when feasible.
-2. Use fresh fixtures and temporary settings. Isolate files, ports and caches.
-   Wait for a readiness signal with a timeout. Clean up processes and fixtures
-   on failure too. Avoid real user data, paid services and production writes.
-3. Exercise the changed boundary. Confirm test discovery and inspect the
-   actual output. Add durable coverage for important guarantees.
-   For a recurring manual check, introduce a plausible regression in a
-   disposable copy. Run both the manual check and the regular suite. If
-   only the manual check catches it, add the smallest stable case to the
-   suite when cheap enough to run routinely.
+   Pick the cheapest check that would fail if each claim were wrong. Run
+   targeted unit tests only for changed pure logic (parsers, math, state
+   transitions, edge cases) — treat them as local checks, not proof that the
+   system works.
+2. Exercise the real boundary (integration test, contract check against real
+   serialized payloads, or invoking the actual built entry point) using fresh
+   fixtures and isolated files, ports and caches. Wait for a readiness signal
+   with a timeout and clean up on failure too. Avoid real user data, paid
+   services and production writes. Never mock failure boundaries (database,
+   network, filesystem, serialization, subprocesses, third-party APIs) just to
+   get a green check.
+3. Run a negative control: confirm the check actually fails when the bug is
+   present (reproduce the symptom before editing, or introduce the regression
+   in a disposable copy) so tautological tests cannot slip through. For a
+   recurring manual check, run both the manual check and the regular suite
+   against the broken copy; if only the manual check catches it, add the
+   smallest stable case to the suite when cheap enough to run routinely.
+4. Inspect the test diff for brittle change-detector tests that mirror
+   implementation internals, assert mock call counts, or mock away the
+   boundary under test.
 
 | Change | Useful evidence | Common blind spot |
 | --- | --- | --- |
@@ -27,7 +36,8 @@ description: Plan and run verification for a behavior change or regression fix, 
 | Reusable procedure | Run the documented command on another case from a clean copy. | A script in `.handoff/` disappears on clone. |
 | Verification rule | In a disposable copy, break the behavior and check the diagnostic. Restore and rerun. Try another valid solution if the rule could exclude it. | A test can mistake a layout choice for a requirement. |
 
-4. Run `make check` after the last relevant edit. It records a source-freshness
+5. Run the canonical `make check` after the last relevant edit rather than
+   relying on a hand-picked unit-test runner. It records a source-freshness
    receipt in `.handoff/check.receipt` and fails if files change mid-run. Run
    `sh scripts/receipt.sh verify` before handoff to confirm no later edit
    invalidated the run. For multi-step acceptance journeys, record contract
@@ -37,14 +47,19 @@ description: Plan and run verification for a behavior change or regression fix, 
    from an isolated `git archive` with a scrubbed environment. For failures,
    capture the smallest reproducer. Compare the same command and environment on
    the base before calling a failure pre-existing. Record flaky results honestly.
-5. For irreversible, high-impact or cross-cutting changes, seek an independent
-   check from the acceptance criteria when available. Give the reviewer the
-   revision, constraints and fixture, leaving them free to choose the probe.
-   Keep acceptance probes outside the patch. Report missing independent coverage.
-6. Report requested behavior, regressions and rule compliance separately using
+6. For irreversible, high-impact or cross-cutting changes, use an independent
+   verifier or fresh reviewer session whose job is to try to break the fix
+   across real boundaries and reject claims backed only by mocked unit tests.
+   Give the reviewer the revision, constraints and fixture, leaving them free
+   to choose the probe. Keep acceptance probes outside the patch. Report
+   missing independent coverage.
+7. Report requested behavior, regressions and rule compliance separately using
    explicit status labels: `CHECKED` (automated code checks passed on current
    source), `EXERCISED` (a manual path ran on the current build), `VERIFIED`
-   (covered user outcomes were proven on the current build), `FAILED` or
-   `BLOCKED`. Never claim an earlier run covers later edits. Include the
-   revision or dirty state, commands, skipped checks and risk. If work pauses,
-   leave the next action and reproduction steps in `.handoff/`.
+   (covered user outcomes were proven across real boundaries on the current
+   build), `FAILED` or `BLOCKED`. Mocked unit tests never earn `VERIFIED`.
+   Never claim an earlier run covers later edits. Include the revision or dirty
+   state, raw commands and outputs, skipped checks, and — when an environment
+   prevents hitting a real boundary — what was verified, what was not and what
+   could still break in production. If work pauses, leave the next action and
+   reproduction steps in `.handoff/`.

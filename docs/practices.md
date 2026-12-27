@@ -89,7 +89,13 @@ compliance. They provide no estimate of this starter's effect on new projects.
 
 - **One universal test policy.** Term2’s evidence experiment excludes permanent
   unit tests. Branchwork relies on long-lived interaction tests. Choose coverage
-  by failure cost, reproducibility and the actual boundary.
+  by failure cost, reproducibility and the actual boundary. Similarly,
+  [scripts/guard.sh](../template/scripts/guard.sh) does not regex-block mock
+  helpers because mocking syntax is stack-specific; instead, the starter
+  enforces real-boundary evidence across [AGENTS.md](../template/AGENTS.md),
+  [verify-change](../template/.agents/skills/verify-change/SKILL.md),
+  `make check` and the [PR template](../template/.github/PULL_REQUEST_TEMPLATE.md),
+  leaving language-specific mock lints to each project's own checks.
 - **A prescribed architecture.** Term2’s layer allowlists and Branchwork’s
   action inventory protect mature products. An empty repo has no such boundary.
 - **Automatic delivery.** Term2’s auto-merge depends on repository settings.

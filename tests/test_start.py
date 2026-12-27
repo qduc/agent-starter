@@ -67,6 +67,24 @@ class StarterTest(unittest.TestCase):
         self.assertFalse((self.project / "start.py").exists())
         self.assertFalse((self.project / "tools").exists())
 
+    def test_real_boundary_evidence_contract_and_adopt_list(self):
+        self.generate()
+        agents = (self.project / "AGENTS.md").read_text(encoding="utf-8")
+        self.assertIn("Never mock failure boundaries", agents)
+        self.assertIn("real boundary evidence", agents)
+        skill = (self.project / ".agents/skills/verify-change/SKILL.md").read_text(encoding="utf-8")
+        self.assertIn("negative control", skill)
+        self.assertIn("Mocked unit tests never earn `VERIFIED`", skill)
+        pr_template = (self.project / ".github/PULL_REQUEST_TEMPLATE.md").read_text(encoding="utf-8")
+        self.assertIn("## Evidence", pr_template)
+        self.assertIn("Negative control", pr_template)
+
+        # Keep docs/adopt.md allowlist synchronized with start.py FILES.
+        import start
+        adopt = (ROOT / "docs/adopt.md").read_text(encoding="utf-8")
+        for exported in start.FILES:
+            self.assertIn(f"- `{exported}`", adopt)
+
     def test_ui_workflow_is_discoverable_before_implementation(self):
         self.generate(purpose="Arrange an exhibition on a phone.")
         for name in ("AGENTS.md", "README.md"):
@@ -119,6 +137,7 @@ class StarterTest(unittest.TestCase):
         ).splitlines()
         self.assertIn(".env.example", files)
         self.assertIn(".agents/skills/verify-change/SKILL.md", files)
+        self.assertIn(".github/PULL_REQUEST_TEMPLATE.md", files)
         self.assertIn(".github/workflows/check.yml", files)
         self.assertFalse(set(files) & ignored)
 

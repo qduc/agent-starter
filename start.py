@@ -11,6 +11,7 @@ FILES = (
     ".editorconfig",
     ".gitattributes",
     ".githooks/pre-commit",
+    ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/workflows/check.yml",
     ".gitignore",
     "AGENTS.md",
